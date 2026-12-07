@@ -1,0 +1,31 @@
+# The asset name selects the runner's auth handler; apikey is the one that sends the key.
+schema: asset/1
+name: apikey
+title: Acme Widgets API Key
+description: Authenticates with an API key sent in the X-API-Key header.
+inputs:
+  type: object
+  properties:
+    url:
+      title: URL
+      description: Base URL of the API.
+      type: string
+      default: https://api.example.com
+    api_key:
+      title: API Key
+      type: string
+      format: password
+    verify_ssl:
+      title: Verify SSL Certificates
+      type: boolean
+      default: true
+    http_proxy:
+      title: HTTP(s) Proxy
+      type: string
+  required: [url, api_key]
+meta:
+  security:
+    type: apiKey
+    name: X-API-Key            # header (or query parameter) name the API expects
+    in: header                 # header, query or cookie
+    format: '{{{api_key}}}'    # value sent; triple braces stop HTML escaping

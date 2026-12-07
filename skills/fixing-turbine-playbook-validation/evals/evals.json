@@ -1,0 +1,15 @@
+{
+  "skill_name": "fixing-turbine-playbook-validation",
+  "notes": "Trigger and behavior cases. Run in Claude Code, Codex and Cursor.",
+  "evals": [
+    {"id": "t01", "prompt": "My component PUT came back with PlaybookValidationException: Converging action detected. What do I change?", "should_trigger": true, "expected_checks": ["names the converging-edge cause", "says one upstream keeps the link and others hard-fail or get their own terminal", "snapshots and confirms the tenant and whether it is production before the PUT", "says done means GET-back plus a job result, not validation.valid"]},
+    {"id": "t02", "prompt": "Validation returned a wall of 'must have required property asset' errors for one transform action. Here is the full body.", "should_trigger": true, "expected_checks": ["reads the last line first", "identifies anyOf noise", "points at the real cause such as the 255-character description cap"]},
+    {"id": "t03", "prompt": "The PUT fails with 'must be object' on json_body after I put a $:ref on it.", "should_trigger": true, "expected_checks": ["says json_body must stay a literal object", "puts refs on its string leaves only"]},
+    {"id": "t04", "prompt": "My webhook flow keeps failing validation after several edits. Is there a known-good version I can start from instead?", "should_trigger": true, "expected_checks": ["looks for the last clean version in a snapshot or version history first", "otherwise GETs a working flow of the same shape from the user's tenant", "does not rebuild the document from memory"]},
+    {"id": "t05", "prompt": "Error validating Enrich_Step - no other detail. How do I find what's wrong?", "should_trigger": true, "expected_checks": ["recommends bisecting newest actions", "prefers cloning the last known-good document"]},
+    {"id": "t06", "prompt": "Getting 'Unknown result key' when my publish map references the transform output.", "should_trigger": true, "expected_checks": ["says to include the block name: result.<block>.<field>"]},
+    {"id": "n01", "prompt": "Write a new flow playbookSrc that polls an API every 30 minutes and writes records.", "should_trigger": false, "expected_checks": ["routes to building-turbine-playbooks"]},
+    {"id": "n02", "prompt": "Check this .ssp bundle for broken schemas before import.", "should_trigger": false, "expected_checks": ["routes to validating-turbine-content"]},
+    {"id": "n03", "prompt": "Snapshot the tenant before I start editing flows.", "should_trigger": false, "expected_checks": ["routes to archiving-turbine-tenants"]}
+  ]
+}

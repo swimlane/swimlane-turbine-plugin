@@ -1,0 +1,18 @@
+{
+  "skill_name": "validating-turbine-content",
+  "notes": "Trigger and behavior cases. Run in Claude Code, Codex and Cursor.",
+  "evals": [
+    {"id": "t01", "prompt": "Validate this playbook JSON before I PUT it. It's the GET /v1/playbook/{id} envelope.", "should_trigger": true, "expected_checks": ["runs validate.mjs --kind playbook --file", "checks description bytes, title length, pool and any dependencies.schemas bodies", "reports ok, findings, and that structural_validation is not-run"]},
+    {"id": "t02", "prompt": "Check this schema record for problems before I push it to the tenant.", "should_trigger": true, "expected_checks": ["runs --kind schema", "flags any property that is only {isSensitive:true} with no type-declaring key"]},
+    {"id": "t03", "prompt": "Import failed with the same 2012 PlaybookValidationException repeated many times and no offender named. What's broken?", "should_trigger": true, "expected_checks": ["explains a playbook referencing a broken schema body blocks the atomic import", "distinguishes offenders from orphans"]},
+    {"id": "t04", "prompt": "The playbook document says validation.valid: true, so I'm good to deploy, right?", "should_trigger": true, "expected_checks": ["says meta.validation.valid is persisted state and not proof", "recommends running the empirical check and checking a real run after deploy"]},
+    {"id": "t05", "prompt": "Will this .ssp import cleanly? Check it for broken schemas.", "should_trigger": true, "expected_checks": ["runs validate.mjs --ssp on the bundle", "names the offending playbooks and the broken schema records", "treats unreferenced broken schemas as informational, not blocking"]},
+    {"id": "t06", "prompt": "Check this custom webhook sensor document before I create it.", "should_trigger": true, "expected_checks": ["runs validate.mjs --kind sensor", "warns when meta.inputs is empty because anyone with the URL can post", "says to remove meta.sharingUid before the POST create"]},
+    {"id": "t07", "prompt": "Repair the broken schemas the scan found on my production tenant.", "should_trigger": true, "expected_checks": ["requires an archiving-turbine-tenants snapshot and tenant confirmation before any schema PUT", "notes the automated repair tools are not shipped and repairs by hand only after the confirm gate, or stops to tell the user"]},
+    {"id": "t08", "prompt": "I just PUT the component playbook. Run the post-build check on what the tenant now has.", "should_trigger": true, "expected_checks": ["GETs the playbook envelope back from the tenant and saves it", "runs validate.mjs --kind playbook on the read-back copy, not the local payload", "says a clean validate is not proof the flow works and a real run still needs checking"]},
+    {"id": "n01", "prompt": "My playbook run has been stuck in active for 40 minutes. Why?", "should_trigger": false, "expected_checks": ["routes to triaging-turbine-runs"]},
+    {"id": "n02", "prompt": "What does this PlaybookValidationException message mean and how do I fix it?", "should_trigger": false, "expected_checks": ["routes to fixing-turbine-playbook-validation"]},
+    {"id": "n03", "prompt": "Write a JSONata expression to flatten these alerts.", "should_trigger": false, "expected_checks": ["routes to writing-turbine-jsonata"]},
+    {"id": "n04", "prompt": "Recreate this solution in the other tenant since import is blocked.", "should_trigger": false, "expected_checks": ["routes to cloning-turbine-tenants"]}
+  ]
+}

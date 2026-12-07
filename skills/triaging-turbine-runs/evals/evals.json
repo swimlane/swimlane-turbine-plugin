@@ -1,0 +1,15 @@
+{
+  "skill_name": "triaging-turbine-runs",
+  "notes": "Trigger and behavior cases. Run in Claude Code, Codex and Cursor.",
+  "evals": [
+    {"id": "t01", "prompt": "Here's the PlaybookRuns JSON for the tenant. Why did these playbooks fail?", "should_trigger": true, "expected_checks": ["groups failures by playbook and error text with counts", "outputs one row per cluster with playbook, severity, evidence, cause, fix, ticket"]},
+    {"id": "t02", "prompt": "None of our playbooks have run since this morning. Nothing was changed. What's going on?", "should_trigger": true, "expected_checks": ["lists the newest runs and their statuses to show whether runs start and finish", "hands run ids and timestamps to Swimlane support when no playbook change explains the stall", "does not suggest changing engine memory or pod settings"]},
+    {"id": "t04", "prompt": "Solution import failed with error 21012 on the sensor. Triage it.", "should_trigger": true, "expected_checks": ["identifies duplicate meta.name with different sharingUid", "says to confirm the webhook URL before renaming or deleting the dormant duplicate"]},
+    {"id": "t05", "prompt": "Here are three run ids and the customer's ticket notes for this timeout. Find out why the runs failed.", "should_trigger": true, "expected_checks": ["GETs the run, lists jobs with POST job/rql limit(100) plus an offset until a short page, and reads job result and error documents", "uses the customer's notes to aim the reads but cites run and job documents as evidence", "does not reach for Jira or log tooling outside Swimlane Agent Skills"]},
+    {"id": "t06", "prompt": "Severity-tag these three failing components for the customer.", "should_trigger": true, "expected_checks": ["notes no severity rubric is shipped and asks whether to continue with unrated severity", "still cites evidence per row"]},
+    {"id": "n01", "prompt": "Snapshot the tenant before I change the failing playbook.", "should_trigger": false, "expected_checks": ["routes to archiving-turbine-tenants"]},
+    {"id": "n02", "prompt": "Check this playbook JSON against the platform schemas before I PUT it.", "should_trigger": false, "expected_checks": ["routes to validating-turbine-content"]},
+    {"id": "n03", "prompt": "Do a blameless postmortem with a fishbone for last week's outage.", "should_trigger": false, "expected_checks": ["routes to analyzing-turbine-root-causes"]},
+    {"id": "n04", "prompt": "My PUT returned PlaybookValidationException. Map the message to a fix.", "should_trigger": false, "expected_checks": ["routes to fixing-turbine-playbook-validation"]}
+  ]
+}

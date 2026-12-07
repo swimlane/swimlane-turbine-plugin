@@ -1,0 +1,15 @@
+{
+  "skill_name": "analyzing-turbine-root-causes",
+  "notes": "Trigger and behavior cases. Run in Claude Code, Codex and Cursor.",
+  "evals": [
+    {"id": "t01", "prompt": "Do a 5 whys on why the ingestion playbook keeps timing out every Monday.", "should_trigger": true, "expected_checks": ["says the full method workflows are not shipped and continues with the picker and core rules", "runs triaging-turbine-runs first for a Swimlane failure", "stops at an actionable, system-level root cause"]},
+    {"id": "t02", "prompt": "Write a blameless postmortem for last night's outage. Here's the timeline.", "should_trigger": true, "expected_checks": ["picks Blameless Postmortem", "never names a person as the root cause", "ties each action to a root cause"]},
+    {"id": "t03", "prompt": "I have five suspected areas for this failure. Help me map them in a fishbone.", "should_trigger": true, "expected_checks": ["picks Fishbone and maps categories (6 M's or 4 P's)"]},
+    {"id": "t04", "prompt": "This bug only shows up on one tenant and not the other. Why here and not there?", "should_trigger": true, "expected_checks": ["picks Kepner-Tregoe IS / IS-NOT"]},
+    {"id": "t05", "prompt": "Root cause: the engineer fat-fingered the cron. Can I close the RCA?", "should_trigger": true, "expected_checks": ["rejects a person as the root cause", "asks what let the mistake happen"]},
+    {"id": "t06", "prompt": "Before launch, what could fail in this multi-path failover design?", "should_trigger": true, "expected_checks": ["uses Fault Tree or Fishbone FMEA-style for pre-launch risk"]},
+    {"id": "n01", "prompt": "Here's the PlaybookRuns JSON. Which failures are critical?", "should_trigger": false, "expected_checks": ["routes to triaging-turbine-runs"]},
+    {"id": "n02", "prompt": "Look up in the official Turbine docs what the default action timeout is.", "should_trigger": false, "expected_checks": ["routes to searching-turbine-docs"]},
+    {"id": "n03", "prompt": "Fix this playbook's loop so it stops failing.", "should_trigger": false, "expected_checks": ["routes to building-turbine-playbooks"]}
+  ]
+}

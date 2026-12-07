@@ -1,0 +1,5 @@
+{
+  "url": "https://api.example.com",
+  "api_key": "<set-locally-never-commit>",
+  "verify_ssl": true
+}

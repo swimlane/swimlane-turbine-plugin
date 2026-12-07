@@ -1,0 +1,5 @@
+{
+  "path_parameters": { "collection": "widgets" },
+  "parameters": { "limit": 10 },
+  "json_body": { "query": "blue" }
+}

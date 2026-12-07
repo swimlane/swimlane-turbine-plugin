@@ -1,0 +1,24 @@
+# Connector manifest. Every key below is required by schema connector/1;
+# license, homepage, bugs and repository may be blank strings.
+schema: connector/1
+name: acme_widgets            # lowercase_snake, letters, digits and _ only, 50 chars max
+title: Acme Widgets           # 50 chars max
+description: Searches widgets and downloads widget files from the Acme Widgets API.
+vendor: Acme
+product: Widgets
+author: Acme Corp             # you or your organization
+version: 1.0.0
+iconImage: ../image/logo.png  # you supply this PNG (1:1, at least 200x200)
+keywords:                     # pick from the category list in connector-yaml.md
+  - Miscellaneous
+license: ''                   # fill in an SPDX id, for example MIT or Apache-2.0, or leave blank
+homepage: ''                  # your support URL, or blank
+bugs: ''                      # where users report bugs, or blank
+repository: ''                # your source repository URL, or blank
+meta:
+  imageRepository: <your-registry>/<your-connector>
+  buildConfig:
+    template: python_311_definition
+runConfig:
+  inputs:
+    type: stdin

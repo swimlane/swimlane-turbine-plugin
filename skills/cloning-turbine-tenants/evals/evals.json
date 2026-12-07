@@ -1,0 +1,16 @@
+{
+  "skill_name": "cloning-turbine-tenants",
+  "notes": "Trigger and behavior cases. Run in Claude Code, Codex and Cursor.",
+  "evals": [
+    {"id": "t01", "prompt": "The .ssp import keeps failing with schema-save HTTP 500 errorCode 2017 on the target. Can I recreate the solution in the other tenant instead?", "should_trigger": true, "expected_checks": ["recommends recreate over native import for this case", "snapshots the target with archiving-turbine-tenants before writing", "asks the user to confirm the target tenant and whether it is production"]},
+    {"id": "t02", "prompt": "Recreate this app in the other tenant and copy its records in creation order.", "should_trigger": true, "expected_checks": ["asks for source and target tenant names and UUIDs", "copies records in tracking-number order and explains 1:1 tracking ids need an empty dest and a complete copy", "lists reference, userGroup, attachment, history, comments and tracking as not crossing tenants"]},
+    {"id": "t03", "prompt": "Should I use native import or recreate to move this solution? Target is empty and connectors install fine.", "should_trigger": true, "expected_checks": ["recommends native .ssp import from the decision table"]},
+    {"id": "t04", "prompt": "Export fails on the source with Can't find component/playbook with id. How do I move the content?", "should_trigger": true, "expected_checks": ["says to clean up the source orphans first, before import or recreate"]},
+    {"id": "t05", "prompt": "Clone the threat-intel dashboards with their reports to the test tenant.", "should_trigger": true, "expected_checks": ["builds a read-only plan of the reporting closure before any write", "follows the recreate order in content-recreate.md with the snapshot and confirm gate", "mentions report field-id remap by key and Default report reportId remap"]},
+    {"id": "t06", "prompt": "Move the custom webhook sensor and point it at the new playbook in the target tenant.", "should_trigger": true, "expected_checks": ["says never send meta.sharingUid on create", "remaps triggeredPlaybooks to the target playbook id", "updates the target sensor in place with PUT /v1/sensor/{id}"]},
+    {"id": "t07", "prompt": "The clone crashed halfway. How do I undo it?", "should_trigger": true, "expected_checks": ["mentions orphan cleanup and that DELETE /app does not cascade the workspace", "states records created cannot be undone by archiving-turbine-tenants"]},
+    {"id": "n01", "prompt": "Restore yesterday's version of this flow in the same tenant.", "should_trigger": false, "expected_checks": ["routes to archiving-turbine-tenants"]},
+    {"id": "n02", "prompt": "Scan this .ssp for broken schemas before I import it.", "should_trigger": false, "expected_checks": ["routes to validating-turbine-content"]},
+    {"id": "n03", "prompt": "Write a new component playbook that loops over alerts.", "should_trigger": false, "expected_checks": ["routes to building-turbine-playbooks"]}
+  ]
+}

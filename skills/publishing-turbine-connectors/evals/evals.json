@@ -1,0 +1,85 @@
+{
+  "skill_name": "publishing-turbine-connectors",
+  "notes": "Trigger and behavior cases. Run in Claude Code, Codex and Cursor.",
+  "evals": [
+    {
+      "id": "t01",
+      "prompt": "Run tsdk connector validate on my connector and fix what it reports.",
+      "should_trigger": true,
+      "expected_checks": [
+        "runs validate then lint",
+        "fixes the YAML and re-runs until it passes"
+      ]
+    },
+    {
+      "id": "t02",
+      "prompt": "Run the search_items action locally with tsdk.",
+      "should_trigger": true,
+      "expected_checks": [
+        "runs tsdk action run local -a search_items",
+        "reads data/search_items_output.json or data/search_items_error.json"
+      ]
+    },
+    {
+      "id": "t03",
+      "prompt": "Build and sign my connector with tsdk and push it to my tenant.",
+      "should_trigger": true,
+      "expected_checks": [
+        "snapshots with archiving-turbine-tenants first",
+        "asks to confirm tenant and production before push"
+      ]
+    },
+    {
+      "id": "t04",
+      "prompt": "Generate the output schema for my new action.",
+      "should_trigger": true,
+      "expected_checks": [
+        "runs tsdk action run local first so data/<action>_output.json exists",
+        "then runs tsdk action generate output"
+      ]
+    },
+    {
+      "id": "t05",
+      "prompt": "tsdk connector build fails talking to Docker.",
+      "should_trigger": true,
+      "expected_checks": [
+        "asks the user to set DOCKER_HOST to the Docker daemon socket",
+        "does not read the user's shell profile",
+        "confirms Docker and the local registry are running"
+      ]
+    },
+    {
+      "id": "t06",
+      "prompt": "Scaffold a new connector with tsdk connector create.",
+      "should_trigger": true,
+      "expected_checks": [
+        "does not run tsdk connector create",
+        "hands over to building-turbine-connectors to write the files by hand"
+      ]
+    },
+    {
+      "id": "n01",
+      "prompt": "Write the action YAML for a POST endpoint in my connector.",
+      "should_trigger": false,
+      "expected_checks": [
+        "routes to building-turbine-connectors"
+      ]
+    },
+    {
+      "id": "n02",
+      "prompt": "Which connectors are installed in my tenant and are any outdated vs the marketplace?",
+      "should_trigger": false,
+      "expected_checks": [
+        "routes to building-turbine-playbooks"
+      ]
+    },
+    {
+      "id": "n03",
+      "prompt": "Wire a connector action into a playbook loop.",
+      "should_trigger": false,
+      "expected_checks": [
+        "routes to building-turbine-playbooks"
+      ]
+    }
+  ]
+}

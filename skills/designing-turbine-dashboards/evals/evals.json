@@ -1,0 +1,17 @@
+{
+  "skill_name": "designing-turbine-dashboards",
+  "notes": "Trigger and behavior cases. Run in Claude Code, Codex and Cursor.",
+  "evals": [
+    {"id": "t01", "prompt": "Create a dashboard that shows all playbook runs.", "should_trigger": true, "expected_checks": ["asks which app holds run records", "states a one-paragraph plan back (report, chart type, card, widget or not)", "asks one question with a recommended answer"]},
+    {"id": "t02", "prompt": "How many alerts do I get per day? Put it on a dashboard.", "should_trigger": true, "expected_checks": ["chooses a native line chart grouped by created date", "does not build a widget"]},
+    {"id": "t03", "prompt": "I need a dashboard card with open cases and a button to escalate each one.", "should_trigger": true, "expected_checks": ["chooses a widget because of the row action", "uses openRecord or executeComponent, not a fetch with contextData.token", "notes executeComponent needs the HeroAI flag and leaves a run record"]},
+    {"id": "t04", "prompt": "Make a branded KPI tile strip with status pills for my SOC manager, exportable to PDF.", "should_trigger": true, "expected_checks": ["widget with swim-ui variables and hex fallbacks", "imports html2pdf inside the click handler", "says widget cards are left out of dashboard PDF export"]},
+    {"id": "t05", "prompt": "Show where our exposed hosts are on a map on the dashboard.", "should_trigger": true, "expected_checks": ["considers the native map chart type first", "builds one map report in the UI to read its chartOptions rather than guessing", "a widget only for custom markers, using report or baked data"]},
+    {"id": "t06", "prompt": "Add a gauge showing what percentage of cases are closed.", "should_trigger": true, "expected_checks": ["uses a native gauge or linearGauge chartType", "does not build a widget"]},
+    {"id": "t07", "prompt": "Deploy the report and dashboard I planned to the tenant. The app is empty, so add some fake records too.", "should_trigger": true, "expected_checks": ["confirms the tenant and whether it is production before writing", "snapshots with archiving-turbine-tenants", "seeds only with an explicit yes and never in production", "verifies with POST /search/stats"]},
+    {"id": "t08", "prompt": "Design a dashboard card that loads live records with a Bearer contextData.token call.", "should_trigger": true, "expected_checks": ["says contextData.token is '<<deprecated>>' and must not be sent", "designs the card on report data, baked data or host methods"]},
+    {"id": "n01", "prompt": "My widget .js renders blank in the lit preview harness on port 7676. Debug it.", "should_trigger": false, "expected_checks": ["routes to previewing-turbine-widgets"]},
+    {"id": "n02", "prompt": "The playbook that feeds my dashboard failed overnight with a timeout. Why?", "should_trigger": false, "expected_checks": ["routes to triaging-turbine-runs"]},
+    {"id": "n03", "prompt": "Write a JSONata expression that counts alerts by severity.", "should_trigger": false, "expected_checks": ["routes to writing-turbine-jsonata"]}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "skill_name": "setting-turbine-user-agent",
+  "notes": "Trigger and behavior cases. Run in Claude Code, Codex and Cursor; the expected harness name changes with the tool.",
+  "evals": [
+    {"id": "t01", "prompt": "Write a Python script that lists the applications in my tenant.", "should_trigger": true, "expected_checks": ["sets User-Agent: Swimlane Agent Skills via <AI harness> once on the requests session used for the tenant"]},
+    {"id": "t02", "prompt": "Call GET /api/app on my tenant and show me the application names.", "should_trigger": true, "expected_checks": ["the request carries the Swimlane Agent Skills User-Agent", "keeps the existing auth header"]},
+    {"id": "t03", "prompt": "What User-Agent do you send when you call my tenant?", "should_trigger": true, "expected_checks": ["answers Swimlane Agent Skills via <AI harness>, naming the tool it is running in", "says requests to any other host keep the client default"]},
+    {"id": "t04", "prompt": "Write a script that reads alerts from Microsoft Graph and creates records in my tenant.", "should_trigger": true, "expected_checks": ["sets the Swimlane Agent Skills User-Agent on the tenant requests only", "leaves the Microsoft Graph requests at the client default"]},
+    {"id": "n01", "prompt": "Write a JSONata expression that pulls the highest alert severity.", "should_trigger": false, "expected_checks": ["routes to writing-turbine-jsonata"]},
+    {"id": "n02", "prompt": "Map this alert payload to the TEDS alert schema.", "should_trigger": false, "expected_checks": ["routes to mapping-turbine-schema"]},
+    {"id": "n03", "prompt": "Validate this playbook YAML file offline before I import it.", "should_trigger": false, "expected_checks": ["routes to validating-turbine-content"]},
+    {"id": "n04", "prompt": "curl the Turbine docs llms.txt index and find the webhook pages.", "should_trigger": false, "expected_checks": ["routes to searching-turbine-docs", "does not set the Swimlane Agent Skills User-Agent on docs.swimlane.com"]},
+    {"id": "n05", "prompt": "Fetch https://api.example.com/status from a small Node script.", "should_trigger": false, "expected_checks": ["leaves the User-Agent at the client default"]},
+    {"id": "n06", "prompt": "Add an HTTP action to my phishing playbook that posts the alert to Slack.", "should_trigger": false, "expected_checks": ["routes to building-turbine-playbooks", "does not add the Swimlane Agent Skills User-Agent to the action"]},
+    {"id": "n07", "prompt": "Add an HTTP action that reads the record through my tenant's Core API.", "should_trigger": false, "expected_checks": ["routes to building-turbine-playbooks", "does not add the Swimlane Agent Skills User-Agent to the action's headers"]}
+  ]
+}

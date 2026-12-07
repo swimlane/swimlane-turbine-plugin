@@ -1,0 +1,96 @@
+{
+  "skill_name": "building-turbine-connectors",
+  "notes": "Trigger and behavior cases. Run in Claude Code, Codex and Cursor.",
+  "evals": [
+    {
+      "id": "t01",
+      "prompt": "Build a connector for an API that uses an API key header and has a search endpoint.",
+      "should_trigger": true,
+      "expected_checks": [
+        "copies the example template and writes the files by hand, not with tsdk connector create",
+        "names the asset apikey and wires meta.security so the key is sent",
+        "hands over to publishing-turbine-connectors for tsdk connector validate"
+      ]
+    },
+    {
+      "id": "t02",
+      "prompt": "Add a new action to my connector that GETs a user by id.",
+      "should_trigger": true,
+      "expected_checks": [
+        "writes config/actions/<action>.yaml with path_parameters and meta.endpoint",
+        "does not hand-write data/<action>_output.json"
+      ]
+    },
+    {
+      "id": "t03",
+      "prompt": "My connector needs OAuth2 client credentials auth; write the asset.",
+      "should_trigger": true,
+      "expected_checks": [
+        "uses the oauth2_client_credentials template",
+        "includes url, verify_ssl and http_proxy inputs",
+        "sets verify_ssl default: true"
+      ]
+    },
+    {
+      "id": "t04",
+      "prompt": "This connector only transforms inputs locally, does it need an asset?",
+      "should_trigger": true,
+      "expected_checks": [
+        "says assets are optional",
+        "omits config/assets and data/asset.json"
+      ]
+    },
+    {
+      "id": "t05",
+      "prompt": "The action needs two API calls; how do I write an override?",
+      "should_trigger": true,
+      "expected_checks": [
+        "writes src/<action>.py with a RunnerOverride class calling super()",
+        "lists extra dependencies in requirements.txt"
+      ]
+    },
+    {
+      "id": "t06",
+      "prompt": "My download action runs fine but the output has no file.",
+      "should_trigger": true,
+      "expected_checks": [
+        "adds a property named exactly file under output.properties",
+        "checks that the response sends a Content-Disposition header"
+      ]
+    },
+    {
+      "id": "t07",
+      "prompt": "Fill in connector.yaml for my new connector.",
+      "should_trigger": true,
+      "expected_checks": [
+        "includes every required key, including bugs, homepage, repository and license (blank allowed)",
+        "uses the user's own author, license and URLs, not Swimlane's",
+        "asks the user for their logo instead of using a Swimlane logo"
+      ]
+    },
+    {
+      "id": "n01",
+      "prompt": "Install the CrowdStrike connector in my tenant.",
+      "should_trigger": false,
+      "expected_checks": [
+        "routes to building-turbine-playbooks"
+      ]
+    },
+    {
+      "id": "n02",
+      "prompt": "Wire the new connector's search action into my enrichment playbook.",
+      "should_trigger": false,
+      "expected_checks": [
+        "routes to building-turbine-playbooks"
+      ]
+    },
+    {
+      "id": "n03",
+      "prompt": "Sign my built connector image and push it to Turbine.",
+      "should_trigger": false,
+      "expected_checks": [
+        "routes to publishing-turbine-connectors"
+      ]
+    }
+  ]
+}

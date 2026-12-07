@@ -1,0 +1,12 @@
+{
+  "name": "swimlane-turbine",
+  "displayName": "Swimlane Turbine",
+  "version": "0.1",
+  "icon": "./.claude-plugin/icon.png",
+  "description": "After installing the plugin, configure the connector:\n1. Select Sign-in method as \"No sign-in\".\n2. Click \"Add extra header\" and add the \"Private-Token\" header with its value.\n3. Follow the on-screen instructions to connect to the server.",
+  "author": { "name": "Swimlane" },
+  "homepage": "https://github.com/swimlane/swimlane-turbine-plugin",
+  "repository": "https://github.com/swimlane/swimlane-turbine-plugin",
+  "keywords": ["swimlane", "turbine", "mcp", "playbooks", "connectors"]
+}
+

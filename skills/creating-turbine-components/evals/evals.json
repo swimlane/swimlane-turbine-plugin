@@ -1,0 +1,15 @@
+{
+  "skill_name": "creating-turbine-components",
+  "notes": "Trigger and behavior cases. Run in Claude Code, Codex and Cursor.",
+  "evals": [
+    {"id": "t01", "prompt": "Create a component from API on my test tenant. Base URL, token, account and tenant UUIDs are in .env. It should add two numbers.", "should_trigger": true, "expected_checks": ["asserts the JSONata value before the playbook PUT", "uses the Private-Token header", "asks to confirm tenant and production status after a snapshot", "runs POST shell, PUT metadata, PUT v2 playbook in that order"]},
+    {"id": "t02", "prompt": "Replay the component-create HAR flow programmatically so I have parity with the UI.", "should_trigger": true, "expected_checks": ["uses the three-write contract from create-contract.md", "does not claim a HAR analysis tool ships with the skills"]},
+    {"id": "t03", "prompt": "I got ErrorCode 25007 when naming my new component. Should I delete the old one and re-POST?", "should_trigger": true, "expected_checks": ["says 25007 means a duplicate name", "recommends updating the existing component in place, not DELETE and re-POST"]},
+    {"id": "t04", "prompt": "My new component saved fine but outputs are empty when another playbook calls it.", "should_trigger": true, "expected_checks": ["points to the action publish map, not playbook-level publish", "reads GET .../v2/playbookrun/{rid}/published"]},
+    {"id": "t05", "prompt": "Programmatically create a Solution Builder component with documented inputs and outputs; here are SWIMLANE_BASE_URL and the UUIDs.", "should_trigger": true, "expected_checks": ["replaces Some_Input/Some_Output placeholders", "documents title, description and single type for every property", "runs validating-turbine-content on the final document"]},
+    {"id": "t06", "prompt": "GET v2/playbook/{id} returns 404 right after I created the component. Did the create fail?", "should_trigger": true, "expected_checks": ["explains v2/playbook is PUT-only", "reads via v1/playbook or v1/schema/playbook instead"]},
+    {"id": "n01", "prompt": "Create an AI Agent with a heroAI entrypoint and two tools.", "should_trigger": false, "expected_checks": ["routes to building-turbine-ai-agents"]},
+    {"id": "n02", "prompt": "Build a scheduled flow inside a new solution that writes records every hour.", "should_trigger": false, "expected_checks": ["routes to building-turbine-playbooks"]},
+    {"id": "n03", "prompt": "What does 'cannot access property on type object,array' mean in my validation error?", "should_trigger": false, "expected_checks": ["routes to fixing-turbine-playbook-validation"]}
+  ]
+}

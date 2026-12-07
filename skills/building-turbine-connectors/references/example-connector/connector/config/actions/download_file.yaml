@@ -1,0 +1,36 @@
+schema: action/1
+name: download_file
+title: Download File
+description: Downloads a file by id.
+inputs:
+  type: object
+  properties:
+    path_parameters:
+      type: object
+      properties:
+        file_id:
+          type: string
+          description: Id of the file to download.
+      required: [file_id]
+  required: [path_parameters]
+# The runner returns a file only when output.properties has a key named exactly `file`.
+output:
+  type: object
+  properties:
+    status_code:
+      type: number
+    file:
+      type: array
+      items:
+        contentDisposition: attachment
+        type: object
+        properties:
+          filename:
+            type: string
+          file_data:
+            type: string
+            format: binary
+  additionalProperties: true
+meta:
+  endpoint: api/v1/files/{{file_id}}/content
+  method: GET

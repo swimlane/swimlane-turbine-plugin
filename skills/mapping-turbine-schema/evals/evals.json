@@ -1,0 +1,15 @@
+{
+  "skill_name": "mapping-turbine-schema",
+  "notes": "Trigger and behavior cases. Run in Claude Code, Codex and Cursor.",
+  "evals": [
+    {"id": "t01", "prompt": "Map this Splunk notable event JSON to a TEDS alert for Classic SOC.", "should_trigger": true, "expected_checks": ["uses lowercase_with_underscores keys such as alert_uid and alert_title", "keeps the vendor blob under raw_alert", "checks keys against the Classic SOC reference"]},
+    {"id": "t02", "prompt": "What extra alert fields does AI SOC have compared to Classic SOC in Turbine schema?", "should_trigger": true, "expected_checks": ["names AI SOC extras such as alert_priority and mitre_d3fend_techniques", "notes shared sub-objects are defined in the Classic reference"]},
+    {"id": "t03", "prompt": "Normalize Tenable scan output into Turbine schema vulnerability findings and assets.", "should_trigger": true, "expected_checks": ["chooses the VRM bundle", "preserves raw scanner JSON"]},
+    {"id": "t04", "prompt": "The requester wants a checkbox field on my CIM app for 'escalated'. How do I model it?", "should_trigger": true, "expected_checks": ["says there is no boolean field type", "recommends a single-select ValuesListField with Yes and No"]},
+    {"id": "t05", "prompt": "Add an entry to the AI SOC case timeline from a playbook.", "should_trigger": true, "expected_checks": ["writes the item value as a JSON string with timestamp and title", "sends the whole list back", "asks to confirm tenant and production status before the write"]},
+    {"id": "t06", "prompt": "My cloned Classic SOC app shows every field all the time after the workflow port. Is a TEDS field missing?", "should_trigger": true, "expected_checks": ["checks for the hidden blank base-case field", "notes Application Workflows are a separate document"]},
+    {"id": "n01", "prompt": "Write a JSONata expression using $arrayPluckBy to collect observable values.", "should_trigger": false, "expected_checks": ["routes to writing-turbine-jsonata"]},
+    {"id": "n02", "prompt": "Build the Graph alerts_v2 ingestion flow that emits Ingest_Alert.", "should_trigger": false, "expected_checks": ["routes to building-turbine-playbooks"]},
+    {"id": "n03", "prompt": "Check this .ssp bundle for broken schemas before import.", "should_trigger": false, "expected_checks": ["routes to validating-turbine-content"]}
+  ]
+}

@@ -1,0 +1,38 @@
+(
+  $obs := inputs.observable;
+  $refs := inputs.references ? inputs.references : {};
+  $val := $string($obs.observable_value);
+  $obsType := $lowercase($obs.observable_type ? $obs.observable_type : "");
+  $ti := actions.Search_TI.result;
+  $records := $ti.records ? $ti.records : ($ti.Result.records ? $ti.Result.records : []);
+  $recCount := $count($records);
+  $isPrivateIp := $obsType = "ip"
+    and $contains($val, /^(10\.|127\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.)/);
+  $base := $recCount > 0 ? 55 : 0;
+  $urlFloor := $obsType = "url" ? 50 : ($obsType = "domain" ? 35 : 0);
+  $score := $max([$base, $urlFloor]);
+  $verdict := $score >= 75 ? "Malicious" : ($score >= 50 ? "Suspicious" : "Benign");
+  $ts := $refs.DateTime_Now ? $refs.DateTime_Now : $now();
+  $source := ($recCount > 0 ? "TI match count " & $string($recCount) & "; " : "")
+    & ($isPrivateIp ? "private or loopback IP; " : "")
+    & ($urlFloor >= 50 ? "URL floor (heuristics not evaluated); " : "heuristic baseline; ");
+  $raw := {
+    "Threat_Score": $score,
+    "source": $source,
+    "ti_record_count": $recCount,
+    "bundle": $refs.solution_bundle
+  };
+  {
+    "observable": $obs,
+    "enrichment": {
+      "enrichment_verdict": $verdict,
+      "enrichment_threat_score": $string($score),
+      "enrichment_type": "Threat Score",
+      "enrichment_provider": "Swimlane Observable Threat Scoring",
+      "enrichment_timestamp": $string($ts),
+      "enrichment_context": $source,
+      "enrichment_permalink": "",
+      "enrichment_raw_data": $string($raw)
+    }
+  }
+)
