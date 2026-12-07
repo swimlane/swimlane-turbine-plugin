@@ -130,7 +130,7 @@ Page the orchestration `…/rql` routes as in [tenant-inventory-api.md](tenant-i
 
 - Assert a scan read something before trusting a zero (`if (!scanned) throw`).
 - `meta.src` is mostly YAML: a census over it must try JSON then YAML, and assert a non-zero parse count.
-  A tenant snapshot (archiving-turbine-tenants) is often a cheaper place for a census than many RQL calls.
+  A tenant snapshot (your own snapshot tooling) is often a cheaper place for a census than many RQL calls.
 
 ## Verify writes by effect
 

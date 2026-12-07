@@ -45,7 +45,7 @@ Not for: JSONata syntax and Turbine helper functions (use writing-turbine-jsonat
    JSON where the schema marks it required or recommended.
 5. Add a custom key only when a downstream consumer expects it, scoped to the one object that needs it.
 6. For JSONata that uses Turbine helpers, pair with the writing-turbine-jsonata skill.
-7. Before writing to a live record (for example a Case Timeline entry), snapshot with the archiving-turbine-tenants
+7. Before writing to a live record (for example a Case Timeline entry), snapshot with your own snapshot tooling
    skill, then ask, one at a time: "Write to tenant `<name>` (`<uuid>`)? (recommended: yes, if it is the tenant you just
    snapshotted)", then "Is this tenant production? (recommended: treat it as production until you say otherwise)". Stop
    until you get an explicit yes to the first.
@@ -95,7 +95,7 @@ kept under `raw_alert`.
 
 ## Undo
 
-- Snapshot first with the archiving-turbine-tenants skill before a record write.
+- Snapshot first with your own snapshot tooling before a record write.
 - A Case Timeline append is a whole-list write. To remove an appended item, send the whole list back without it, then
   read back. Any write still stamps `last-updated` and `last-updated-by`.
 - A comment posted through the comments endpoint has no removal path documented in this skill.

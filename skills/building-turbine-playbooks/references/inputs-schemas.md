@@ -156,7 +156,7 @@ A one-off PUT outside your normal build path has none of its guards. Rebuild the
   request that errors, never justifies a destructive write.
 - Build the carry set from the live tenant (`meta.schemas`, then each body), not from a dump. Refuse
   to PUT if a live uid has no body and is not the one you are repairing.
-- Save the live playbook and every schema body first (or snapshot with archiving-turbine-tenants).
+- Save the live playbook and every schema body first (or snapshot with your own snapshot tooling).
   Keep production snapshots out of version control.
 - Show the before and after diff and the undo path, and confirm the tenant and whether it is
   production before you write.

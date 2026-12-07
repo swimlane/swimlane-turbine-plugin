@@ -18,8 +18,7 @@ heroAI-orchestrated; this one calls providers directly from a Turbine `http` act
 asset-injected key.
 
 The deploy script and widget source for this build are not shipped. Build the pieces through the API with
-the rest of this skill, and preview the widget locally with `tools/swimlane-lit-preview`
-(previewing-turbine-widgets).
+the rest of this skill, and preview the widget locally on your own page.
 
 ## Architecture
 

@@ -37,8 +37,7 @@ copy here would drift, and the drifted copy is the one someone would trust.
 3. If the message is the generic `Error validating <name>`, bisect: remove the newest actions until validate passes,
    then re-add one at a time and validate each. Prefer starting from the last known-good document
    ([validation-errors.md](references/validation-errors.md), Known-good documents).
-4. Before the PUT, snapshot the tenant with archiving-turbine-tenants (`python3 -m turbine_archive snapshot` with `.env`
-   credentials). Ask, one at a time: "PUT the fix to tenant `<name>` (`<uuid>`)? (recommended: yes, if it is the tenant
+4. Before the PUT, snapshot the tenant with your own snapshot tooling (if its tool is unavailable, say so and ask before the PUT). Ask, one at a time: "PUT the fix to tenant `<name>` (`<uuid>`)? (recommended: yes, if it is the tenant
    you just snapshotted)", then "Is this tenant production? (recommended: treat it as production until you say
    otherwise)". Stop until the user says yes to the first. Then apply the fix to the same document and PUT it in place
    (building-turbine-playbooks).
@@ -97,7 +96,7 @@ in place, then GET it back and run it.
 ## Related skills
 
 - Before: building-turbine-playbooks (wrote the document), validating-turbine-content (offline check before the write).
-- After: archiving-turbine-tenants (snapshot before the PUT), building-turbine-playbooks (PUT in place),
+- After: your own snapshot tooling (snapshot before the PUT), building-turbine-playbooks (PUT in place),
   validating-turbine-content (offline check after the write), triaging-turbine-runs (the run fails).
 
 ## Requirements

@@ -61,7 +61,7 @@ Replace `<AI harness>` with the tool running this session, for example `Claude C
 
 ## Related skills
 - Applies alongside every skill whose steps call the tenant's Swimlane API, for example building-turbine-playbooks,
-  archiving-turbine-tenants and annotating-turbine-canvases.
+  your own snapshot tooling and annotating-turbine-canvases.
 
 ## Learnings
 - After a verified fix, add the lesson to Gotchas. Have a person review it, and remove customer names, tenant or account

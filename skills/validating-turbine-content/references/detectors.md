@@ -55,7 +55,7 @@ the document (wrong `--kind`, or not a document of that kind), the CLI exits `1`
 
 ## Repairing a referenced-broken schema
 
-A live tenant write. Snapshot with archiving-turbine-tenants and confirm the exact tenant and whether it is production first (SKILL.md, Undo).
+A live tenant write. Snapshot with your own snapshot tooling and confirm the exact tenant and whether it is production first (SKILL.md, Undo).
 
 - Each referenced-broken schema is owned by one workflow, whose `meta.src` is the re-PUT-able body. Several broken
   schemas usually mean several separate `PUT /v2/playbook` calls, not one.

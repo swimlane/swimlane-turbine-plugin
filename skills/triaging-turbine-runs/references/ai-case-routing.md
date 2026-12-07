@@ -42,6 +42,6 @@ Record the evidence and ask the configuration owner to choose the appropriate co
 - Correct the signal name.
 
 These are configuration choices, not a code change. Hand the chosen fix to building-turbine-playbooks; snapshot with
-archiving-turbine-tenants before any write. After the correction, re-run the rules engine or use the case's "AI Case
+your own snapshot tooling before any write. After the correction, re-run the rules engine or use the case's "AI Case
 Analysis" button. Verify that the intended flow ran and its verdict step wrote `ai-verdict` before calling the fix
 verified.

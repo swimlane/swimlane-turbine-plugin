@@ -90,7 +90,7 @@ Request: "Rip the JSONata out of this ingestion pipeline playbook.yml."
 
 ## Related skills
 
-- Before: building-turbine-playbooks or archiving-turbine-tenants (to obtain the playbook export).
+- Before: building-turbine-playbooks or your own snapshot tooling (to obtain the playbook export).
 - After: writing-turbine-jsonata (review and validate extracted expressions before shipping changes back to Turbine).
 
 ## Requirements

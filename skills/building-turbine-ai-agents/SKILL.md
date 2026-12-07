@@ -40,8 +40,7 @@ triaging-turbine-runs).
 
 ## Process
 
-1. Prove auth and confirm the target. One cheap read returns 200. Snapshot with the
-   archiving-turbine-tenants skill, then ask, one at a time: "Write to tenant `<name>` (`<uuid>`)
+1. Prove auth and confirm the target. One cheap read returns 200. Snapshot with your own snapshot tooling, then ask, one at a time: "Write to tenant `<name>` (`<uuid>`)
    on `<host>`? (recommended: yes, if it is the tenant you just snapshotted)", then the production
    question. Stop until you get an explicit yes to the first.
 2. Build the dictionary first: one component per domain whose `description` lists every key.
@@ -160,7 +159,7 @@ A tool component `Euler3_Jsonata_Solver` returned an empty result to the agent b
 
 ## Undo
 
-- Snapshot first with the archiving-turbine-tenants skill. Restore an agent's `playbookSrc`
+- Snapshot first with your own snapshot tooling. Restore an agent's `playbookSrc`
   from the snapshot, or PUT the earlier version to the same `playbookId`.
 - A name change used for poison recovery can be reversed only by another rename, which
   re-registers the agent again.

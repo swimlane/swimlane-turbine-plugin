@@ -1,6 +1,6 @@
 ---
 name: annotating-turbine-canvases
-description: 'Writes canvas notes and picks HTML that survives TinyMCE edits. Use for "add notes to the canvas" or "formatting vanished after an edit". Not for backups (use archiving-turbine-tenants).'
+description: 'Writes canvas notes and picks HTML that survives TinyMCE edits. Use for "add notes to the canvas" or "formatting vanished after an edit". Not for backups (use your own snapshot tooling).'
 metadata:
   version: "2.1.0"
   pack: external
@@ -25,7 +25,7 @@ Annotations are an optional convention. A build without them is not a failed bui
 - The user mentions canvas annotations, sticky notes, TinyMCE, `extended_valid_elements` or
   rich-text fields.
 
-Not for: snapshots and restores (use archiving-turbine-tenants), copying content between tenants
+Not for: snapshots and restores (use your own snapshot tooling), copying content between tenants
 (use cloning-turbine-tenants), or building the playbook itself (use building-turbine-playbooks).
 
 ## Inputs
@@ -49,7 +49,7 @@ Not for: snapshots and restores (use archiving-turbine-tenants), copying content
 3. **Confirm the target and snapshot.** Ask one question at a time with a recommended answer:
    "Write to `<tenant name>` (`<tenant-uuid>`)? (recommended: yes, if that is the tenant in your
    canvas URL)", then "Is it production? (recommended: treat it as production until you say
-   otherwise)". Snapshot with archiving-turbine-tenants, and save the GET from step 4 as a local
+   otherwise)". Snapshot with your own snapshot tooling, and save the GET from step 4 as a local
    "before" file.
 4. **GET the whole Core document** (`{CORE}/solution-builder/components/{id}` or
    `…/solutions/{id}`).
@@ -145,7 +145,7 @@ action name.
 
 ## Undo
 
-- **Before writing:** snapshot with archiving-turbine-tenants and keep the GET of the Core document
+- **Before writing:** snapshot with your own snapshot tooling and keep the GET of the Core document
   as a local "before" file.
 - **To revert:** PUT the saved "before" document back whole, then GET it and compare `annotations`.
   The archive restore path writes `playbookSrc`, not annotations, so the saved Core document is the
@@ -156,7 +156,7 @@ action name.
 ## Related skills
 
 - Before: building-turbine-playbooks (creating the component or playbook the cards anchor to);
-  archiving-turbine-tenants (snapshot).
+  your own snapshot tooling (snapshot).
 - After: validating-turbine-content (validate the build); cloning-turbine-tenants (remapping
   annotations when recreating content in another tenant).
 - With: setting-turbine-user-agent (the User-Agent header on the build script's tenant requests).

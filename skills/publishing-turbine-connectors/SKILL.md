@@ -65,7 +65,7 @@ Installing a Marketplace connector or wiring connector actions into a playbook (
    keys with `tsdk turbine connector keys generate <url>`. Then
    `tsdk connector build --save --key-name <key>` writes a signed `.tar`.
 8. **Push** (only if asked). This writes to a live tenant:
-   1. Snapshot the tenant first with archiving-turbine-tenants.
+   1. Snapshot the tenant first with your own snapshot tooling.
    2. Ask, one at a time: "Push to `<turbine-url>`? (recommended: yes, if it is the tenant you just
       snapshotted)", then "Is this tenant production? (recommended: treat it as production until you
       say otherwise)". Wait for a yes to the first.
@@ -115,7 +115,7 @@ Request: "Validate my connector and run the search action locally."
 
 ## Undo
 
-- Before any push, snapshot with archiving-turbine-tenants and restore content through its restore path.
+- Before any push, snapshot with your own snapshot tooling and restore content through its restore path.
 - This skill documents no tsdk command that removes a pushed connector. Before pushing to production,
   ask: "Do you have a way to roll back this connector version? (recommended: do not push to
   production until you do)".

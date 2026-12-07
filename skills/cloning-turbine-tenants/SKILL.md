@@ -1,6 +1,6 @@
 ---
 name: cloning-turbine-tenants
-description: 'Clones content and records across tenants by API when .ssp import fails. Use for "recreate this app in another tenant". Not for rollback (use archiving-turbine-tenants).'
+description: 'Clones content and records across tenants by API when .ssp import fails. Use for "recreate this app in another tenant". Not for rollback (use your own snapshot tooling).'
 metadata:
   version: "2.2.0"
   pack: external
@@ -33,7 +33,7 @@ skill's references; read the one for the step at hand rather than re-deriving.
 - Deciding native import against recreate.
 - Unblocking a stuck content promotion.
 
-Not for: rolling back a flow in the same tenant (use archiving-turbine-tenants), checking a bundle for broken schemas
+Not for: rolling back a flow in the same tenant (use your own snapshot tooling), checking a bundle for broken schemas
 before import (use validating-turbine-content), writing new `playbookSrc` (use building-turbine-playbooks).
 
 ## Inputs
@@ -60,7 +60,7 @@ Dependency order: every ref target exists before the referrer is rewritten.
 1. **Check direction.** With the PAT, list tenants (`GET {origin}/tenant/api/accounts/{accountId}/tenants`) and read
    back both tenant names. Ask: "Copy from `<source name>` to `<target name>`? (recommended: yes, if these match the
    tenants you named)"
-2. **Snapshot the target** with the archiving-turbine-tenants skill. Also take an `.ssp` `export/download` backup of the target.
+2. **Snapshot the target** with your own snapshot tooling. Also take an `.ssp` `export/download` backup of the target.
 3. **Plan, read-only.** Read the source closure (a source snapshot or `export/try`) and write the plan: every object in
    scope with its source id, the order from `content-recreate.md` ("Recreate order"), every cross-ref each object
    carries, the connectors and assets it needs, and the follow-ups it will leave. Show the plan to the user.
@@ -108,7 +108,7 @@ Done when every object in scope exists in the target, the id map has no unresolv
 Request: "Clone the threat-intel dashboards with their reports to the test tenant."
 
 1. The tenants call shows both names; the user confirms the test target is not production.
-2. Snapshot the target with archiving-turbine-tenants.
+2. Snapshot the target with your own snapshot tooling.
 3. Plan: seed the closure from the dashboards' names and expand it ([references/manual-followups.md](references/manual-followups.md)):
    2 apps, 1 component, 2 solutions, 8 reports, 3 dashboards, 2 workspaces. The user approves.
 4. Recreate in order, remapping report field ids by field key and pointing dashboard cards at the target apps' `Default` reports.
@@ -127,26 +127,26 @@ Request: "Clone the threat-intel dashboards with their reports to the test tenan
 
 Recreate and record copy write to a live tenant and have no built-in rollback.
 
-- **Before writing:** snapshot the target with archiving-turbine-tenants and take an `.ssp` `export/download` backup (Process step 2).
-- **Flows changed in place:** restore `playbookSrc` from the snapshot with archiving-turbine-tenants (dry run, confirm, apply).
+- **Before writing:** snapshot the target with your own snapshot tooling and take an `.ssp` `export/download` backup (Process step 2).
+- **Flows changed in place:** restore `playbookSrc` from the snapshot with your own snapshot tooling (dry run, confirm, apply).
 - **Objects the clone created:** list them from the id map (target ids only, nothing the target had before) and show
   the list to the user. Ask: "Delete these cloned objects from `<target name>`? (recommended: yes, only if the list
   matches what the clone created)". Delete in the order in `content-recreate.md` (dashboards, workspaces, reports,
   solutions, components, then apps).
 - **Mid-run fault:** it can leave orphans, such as a nameless solution. Clean them up. `DELETE /app` does not cascade the workspace; delete that too.
-- **Cannot be undone:** records created in the target (record create is not idempotent, and archiving-turbine-tenants
+- **Cannot be undone:** records created in the target (record create is not idempotent, and your own snapshot tooling
   does not restore records), asset and secret changes, connector installs, and sensors created by POST. Remove these by hand.
 
 ## Related skills
 
-- Before: validating-turbine-content (find the broken schemas that block import); archiving-turbine-tenants (snapshot the target).
+- Before: validating-turbine-content (find the broken schemas that block import); your own snapshot tooling (snapshot the target).
 - After: triaging-turbine-runs (diagnose runs you smoke-test); building-turbine-playbooks (tenant inventory routes for live metadata and drift).
 - Validate offline with validating-turbine-content before and after the write.
 - Canonical references and non-negotiables: building-turbine-playbooks.
 
 ## Requirements
 
-- A `Private-Token` PAT that can read the source and write the target, and Python 3 for the snapshot (archiving-turbine-tenants).
+- A `Private-Token` PAT that can read the source and write the target, and Python 3 for the snapshot (your own snapshot tooling).
 
 ## Learnings
 

@@ -47,7 +47,7 @@ unreferenced one is an orphan and blocks nothing.
 only the broken bodies (add the missing `type`; rebuild empty `properties` from the actions that use
 them; keep `isSensitive`, titles and healthy properties as they are). Then GET each uid back.
 Re-marking sensitivity can strip the type again, so scan again afterwards. Snapshot first
-(archiving-turbine-tenants), and follow the checklist in [inputs-schemas.md](inputs-schemas.md).
+(your own snapshot tooling), and follow the checklist in [inputs-schemas.md](inputs-schemas.md).
 
 - Tell a truly missing carry body (the record exists, so stop) from a benign dangling ref (absent
   everywhere, so proceed and leave the ref as the source has it).

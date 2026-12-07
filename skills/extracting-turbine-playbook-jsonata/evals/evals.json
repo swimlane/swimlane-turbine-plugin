@@ -59,7 +59,7 @@
       "prompt": "Snapshot the tenant and back up this flow before I edit it.",
       "should_trigger": false,
       "expected_checks": [
-        "routes to archiving-turbine-tenants"
+        "routes to your own snapshot tooling"
       ]
     },
     {

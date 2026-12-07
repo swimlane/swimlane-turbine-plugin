@@ -25,7 +25,7 @@
       "prompt": "Build and sign my connector with tsdk and push it to my tenant.",
       "should_trigger": true,
       "expected_checks": [
-        "snapshots with archiving-turbine-tenants first",
+        "snapshots with your own snapshot tooling first",
         "asks to confirm tenant and production before push"
       ]
     },

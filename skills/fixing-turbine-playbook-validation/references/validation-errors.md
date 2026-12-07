@@ -29,7 +29,7 @@ authoritative and this table is only the lookup path.
 
 Start from a document that already validates and runs, in this order:
 
-1. The last version of the same playbook that saved cleanly: a tenant snapshot (archiving-turbine-tenants) or the
+1. The last version of the same playbook that saved cleanly: a tenant snapshot (your own snapshot tooling) or the
    playbook's version history.
 2. A working playbook or component of the same shape in the user's own tenant: `GET` it and copy its structural fields
    (trigger, action type, routing, `publish:`).

@@ -43,9 +43,9 @@ building-turbine-playbooks), diagnosing a failed or stalled run (use triaging-tu
 
 ## Process
 
-Run from the repo root. `validate.mjs` is the CLI.
+`validate.mjs` in this skill's folder is the CLI.
 
-1. **Run the empirical check:** `node .agents/skills/validating-turbine-content/validate.mjs --kind
+1. **Run the empirical check:** `node <this skill folder>/validate.mjs --kind
    <schema|playbook|asset|sensor> --file <doc.json>`. The report's `layers` lists the checks that ran;
    `structural_validation` is always `not-run`. Exit `1` with "No check applied" means the kind or document shape is
    wrong, not that the document is clean.
@@ -55,7 +55,7 @@ Run from the repo root. `validate.mjs` is the CLI.
    draft 7 rather than this closed subset.
 3. **Check sensitive HTTP headers.** Set the HTTP `headers` schema to `type:"array"` when marking headers sensitive.
    Treat `schema-sensitive-header-ignored` as a finding to resolve before a write.
-4. **Check bundles if needed:** `node .agents/skills/validating-turbine-content/validate.mjs --ssp <bundle.ssp|dir>`.
+4. **Check bundles if needed:** `node <this skill folder>/validate.mjs --ssp <bundle.ssp|dir>`.
    Whether type-less and empty-object schemas block import depends on the destination version, so do not infer import
    failure from the classification alone, and still give every property a type. Whole-tenant, live and dump scanners
    are not shipped; stop and report if those are required.
@@ -88,13 +88,13 @@ After a write, done means the report is on the document read back from your tena
 - Do not treat `meta.validation.valid: true` on a playbook document as proof; it is persisted state, not a live check.
 - A literal `<redacted>` or `<masked>` schema node or completion value is unproven, not evidence of its hidden shape. Never fabricate the hidden body.
 - After a write, the document was read back and re-scanned.
-- Self-test of the empirical checks: `node .agents/skills/validating-turbine-content/_test_validate.mjs`. This does not test platform-schema conformance.
+- Self-test of the empirical checks: `node <this skill folder>/_test_validate.mjs`. This does not test platform-schema conformance.
 
 ## Example
 
 Before and after PUTting a schema record:
 
-1. Run `node .agents/skills/validating-turbine-content/validate.mjs --kind schema --file <SchemaRecord.json>`.
+1. Run `node <this skill folder>/validate.mjs --kind schema --file <SchemaRecord.json>`.
 2. The schema-body check reports a property shaped `{isSensitive:true}` with no `type`. Exit `2` is the conservative
    content-quality gate, not proof of import failure on every platform version.
 3. Add the intended `type` (default `"string"`; flag ambiguous ones such as `url`), keep `isSensitive`, re-run the check, then PUT only after confirmation.
@@ -120,18 +120,17 @@ Before and after PUTting a schema record:
 ## Undo
 
 - The bundled empirical checks and bundle scanner are read-only.
-- A schema repair is a live tenant write. Before it: snapshot with archiving-turbine-tenants (`python3 -m
-  turbine_archive snapshot` with your credentials), then ask, one at a time: "Repair schemas on tenant
+- A schema repair is a live tenant write. Before it: snapshot with your own snapshot tooling, then ask, one at a time: "Repair schemas on tenant
   `<your-tenant-name>` (`<your-tenant-id>`)? (recommended: yes, if it is the tenant you just snapshotted)", then "Is
   this tenant production? (recommended: treat it as production until you say otherwise)".
-- `python3 -m turbine_archive restore` re-fetches live schemas, so it cannot revert a schema body. Keep the snapshot as
+- Restoring a snapshot re-fetches live schemas, so it cannot revert a schema body. Keep the snapshot as
   the record of the original bodies, and stop before any schema PUT you could not reverse by hand.
 - Cannot be undone: a schema whose original type was never recorded. Types are inferred in-tenant; there is no gold source.
 
 ## Related skills
 
 - Before: building-turbine-playbooks, creating-turbine-components or building-turbine-ai-agents (build the payload);
-  archiving-turbine-tenants (snapshot before the write).
+  your own snapshot tooling (snapshot before the write).
 - After: fixing-turbine-playbook-validation (decode a PUT error); triaging-turbine-runs (a run fails after a clean
   check); cloning-turbine-tenants (recreate when import stays blocked).
 

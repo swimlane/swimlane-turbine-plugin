@@ -39,7 +39,7 @@ Not for: heroAI agent components (use building-turbine-ai-agents); flows, soluti
 1. **Validate the JSONata first.** Test each expression on its own and assert the expected value. A component that saves
    with `validation.valid: true` can still compute the wrong answer. Follow the writing-turbine-jsonata skill.
 2. **Prove auth.** Send the PAT as `Private-Token`. One cheap read must return 200 before any write (auth and environment checks in building-turbine-playbooks).
-3. **Snapshot and confirm.** Snapshot the tenant with the archiving-turbine-tenants skill, then ask, one at a time:
+3. **Snapshot and confirm.** Snapshot the tenant with your own snapshot tooling, then ask, one at a time:
    "Write to `<host>`, account `<id>`, tenant `<name>` (`<uuid>`)? (recommended: yes, if it is the tenant you just
    snapshotted)", then the production question from Inputs. Stop until you get an explicit yes to the first.
 4. **Check the name.** `POST …/solution-builder/components/filter` with `{"name": "<name>"}` to find an existing
@@ -119,7 +119,7 @@ Component Thing`, then PUT a playbook named `component_{componentId}_playbook` w
 
 ## Undo
 
-- Snapshot first with the archiving-turbine-tenants skill. To roll back a playbook change, PUT the earlier `playbookSrc` to the same `playbookId`.
+- Snapshot first with your own snapshot tooling. To roll back a playbook change, PUT the earlier `playbookSrc` to the same `playbookId`.
 - To remove a component you just created, `DELETE …/solution-builder/components/{id}` returns 200 and cascades its
   playbook. It cannot be undone, so ask first: "Delete component `<name>` (`<id>`)? (recommended: yes only for a
   component created in this session)".

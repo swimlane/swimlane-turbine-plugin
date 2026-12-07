@@ -10,6 +10,6 @@
     {"id": "t06", "prompt": "Getting 'Unknown result key' when my publish map references the transform output.", "should_trigger": true, "expected_checks": ["says to include the block name: result.<block>.<field>"]},
     {"id": "n01", "prompt": "Write a new flow playbookSrc that polls an API every 30 minutes and writes records.", "should_trigger": false, "expected_checks": ["routes to building-turbine-playbooks"]},
     {"id": "n02", "prompt": "Check this .ssp bundle for broken schemas before import.", "should_trigger": false, "expected_checks": ["routes to validating-turbine-content"]},
-    {"id": "n03", "prompt": "Snapshot the tenant before I start editing flows.", "should_trigger": false, "expected_checks": ["routes to archiving-turbine-tenants"]}
+    {"id": "n03", "prompt": "Snapshot the tenant before I start editing flows.", "should_trigger": false, "expected_checks": ["routes to your own snapshot tooling"]}
   ]
 }

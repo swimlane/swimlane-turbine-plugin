@@ -109,7 +109,7 @@ From the patterns above: a solution import fails with sensor error `21012`.
 
 ## Related skills
 
-- Before: archiving-turbine-tenants (snapshot before any fix is written).
+- Before: your own snapshot tooling (snapshot before any fix is written).
 - After: analyzing-turbine-root-causes (deeper why); building-turbine-playbooks (apply the fix).
 - Validate offline with validating-turbine-content before and after the write.
 

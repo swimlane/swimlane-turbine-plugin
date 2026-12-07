@@ -150,7 +150,7 @@ selection before you report any access blocker.
   destination-only fields are lost. Enumerate intended updates separately.
 - A shared display name across tenants is usually two uid lineages, not a collision. Compare `uid`,
   never `name`.
-- Snapshot both tenants (archiving-turbine-tenants) and diff offline first.
+- Snapshot both tenants (your own snapshot tooling) and diff offline first.
 
 ## Installing a Marketplace solution into a blank tenant
 

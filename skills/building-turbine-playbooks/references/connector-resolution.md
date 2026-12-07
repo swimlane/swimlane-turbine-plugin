@@ -102,7 +102,7 @@ every connector-bound asset as `status: inactive`. Inactive is not a credential 
 read-only:
 
 1. Classify installed connectors (above) and drop hidden and no-auth ones.
-2. List which flows bind which connector, from a snapshot (archiving-turbine-tenants) or the live
+2. List which flows bind which connector, from a snapshot (your own snapshot tooling) or the live
    playbooks. Only wired vendor connectors belong on a "still required" list.
 3. Read `completionStatus` and `paramCompletion` from `POST {ORCH}/v1/asset/rql`. Never read
    `params` values, and never use `status` alone. A connector is covered if any bound asset is

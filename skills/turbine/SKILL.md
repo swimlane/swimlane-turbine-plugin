@@ -48,21 +48,19 @@ Picks the one skill in Swimlane Agent Skills that fits a Swimlane Turbine reques
 | Validate content before and after a write | `validating-turbine-content` |
 | Triage failed or stalled runs | `triaging-turbine-runs` |
 | Find the root cause of a recurring failure | `analyzing-turbine-root-causes` |
-| Snapshot, back up or restore a tenant or flow | `archiving-turbine-tenants` |
 | Clone content and records when .ssp import is blocked | `cloning-turbine-tenants` |
 | Canvas annotations and TinyMCE rich-text HTML | `annotating-turbine-canvases` |
 | Dashboard requests to Turbine dashboard and chart primitives | `designing-turbine-dashboards` |
-| Local Lit widget preview | `previewing-turbine-widgets` |
 | Official Turbine docs | `searching-turbine-docs` |
 | Jira Service Management with Turbine | `integrating-turbine-with-jsm` |
 | Set the User-Agent on Swimlane API requests the agent sends | `setting-turbine-user-agent` |
 
 ## Build order
 
-1. Protect: snapshot the tenant with `archiving-turbine-tenants` and confirm the tenant before the first write, so step 4 has a snapshot to restore.
+1. Protect: snapshot the tenant with your own snapshot tooling and confirm the tenant before the first write, so step 4 has a snapshot to restore.
 2. Design and build: `building-turbine-playbooks` (with `writing-turbine-jsonata`, `mapping-turbine-schema`, `building-turbine-connectors` as needed).
 3. Validate: `validating-turbine-content` before and after the write; fix rejected writes with `fixing-turbine-playbook-validation`.
-4. Roll back if needed: restore from the snapshot with `archiving-turbine-tenants`.
+4. Roll back if needed: restore from the snapshot with your own snapshot tooling.
 5. Operate: `triaging-turbine-runs`, then `analyzing-turbine-root-causes` for recurring failures.
 
 ## Output
@@ -72,7 +70,7 @@ Picks the one skill in Swimlane Agent Skills that fits a Swimlane Turbine reques
 
 ## Verification
 
-- The named skill exists in `.agents/skills/`. If it does not, say so and pick the closest row.
+- The named skill is in the bundled skills. If it does not, say so and pick the closest row.
 
 ## Example
 

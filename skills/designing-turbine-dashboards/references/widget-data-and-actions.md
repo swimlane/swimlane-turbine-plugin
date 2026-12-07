@@ -50,10 +50,10 @@ that clock is far behind the current time, so a stalled feed is visible.
 
 ## Verify a button
 
-Confirm the tenant and that it is not production, and snapshot with archiving-turbine-tenants,
+Confirm the tenant and that it is not production, and snapshot with your own snapshot tooling,
 before any live click.
 
-1. Offline: render-check the widget in previewing-turbine-widgets. The harness stubs host methods and
+1. Offline: render-check the widget in your own widget preview tooling. The harness stubs host methods and
    records each call, so you can assert the method, the arguments and the order.
 2. Live: click the button once in the UI. Read the result back
    (`GET {CORE}/app/{appId}/record/{id}`, or the run in the run history for `executeComponent`).

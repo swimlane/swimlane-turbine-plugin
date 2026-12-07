@@ -16,7 +16,7 @@ Contents:
 Recreate copies Solution Builder content from tenant A to tenant B by direct API writes instead of an
 `.ssp` import. Read [native-export-import.md](native-export-import.md) first: import is less work when
 it works. The cloning-turbine-tenants skill wraps this procedure with its confirm gates; recreate with
-the routes and order below, and snapshot first (archiving-turbine-tenants).
+the routes and order below, and snapshot first (your own snapshot tooling).
 
 ## When to recreate instead of import
 
@@ -81,7 +81,7 @@ verbatim dangles. Build an old-to-new id map and rewrite every reference through
 Create targets before the things that reference them. Each step: POST a shell, record the new id,
 PUT the full body with refs remapped. Edit in place on re-runs; never delete and recreate.
 
-1. Read and graph the source: a snapshot (archiving-turbine-tenants) or `export/try` for the
+1. Read and graph the source: a snapshot (your own snapshot tooling) or `export/try` for the
    closure. Note solutions, components, flows, apps, connectors, sensors, schemas and record-trigger
    tasks.
 2. Connectors: install every connector the content uses on the target

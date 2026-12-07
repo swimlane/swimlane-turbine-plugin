@@ -110,7 +110,7 @@ results show what a run wrote, not what the record holds now.
 | Platform audit log | `GET {origin}/api/public/audit/account/{accountId}/auditlogs?...&pageNumber=<n>&pageSize=100` (account-scoped; returns `{auditlogs: [], totalCount}`) |
 
 Playbooks have no server-side history of the flow graph, so snapshot `meta.src`
-yourself (archiving-turbine-tenants) and restore it with `PUT {ORCH}/v2/playbook/{id}`.
+yourself (your own snapshot tooling) and restore it with `PUT {ORCH}/v2/playbook/{id}`.
 See the rollback notes in [component-lifecycle.md](component-lifecycle.md).
 
 ## Traps
@@ -142,7 +142,7 @@ See the rollback notes in [component-lifecycle.md](component-lifecycle.md).
 
 ## Snapshot dump keys
 
-The archiving-turbine-tenants skill runs calls like these and writes `dump.json`,
+Your own snapshot tooling runs calls like these and writes `dump.json`,
 indexed by id:
 
 ```text

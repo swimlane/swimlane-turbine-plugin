@@ -137,7 +137,7 @@ new sensor, while the other flow still names it. Re-PUTting the still-referencin
 it back. Nothing errors: the PUT is a clean 200 and ingestion simply
 stops.
 
-- Snapshot sensors (archiving-turbine-tenants) before any trigger change, and re-list
+- Snapshot sensors (your own snapshot tooling) before any trigger change, and re-list
   `…/v1/sensor` after every flow PUT.
 - Repair with a fresh POST cloned from the snapshot (drop `sharingUid`, `audit`,
   `eventLastReceivedDate`). That restores function but not identity (see sharingUid above).

@@ -53,7 +53,7 @@ Not for: the general playbook or component API (use building-turbine-playbooks).
 4. **Design write-back with two fields per writable value** (mirror + intent), and put only the intent field in the
    trigger (write-back-loop-control.md).
 5. **Add the three loop guards:** value convergence, terminal guard, and per-leg event scoping with `previous` mapped.
-6. **Before any tenant write,** snapshot with the archiving-turbine-tenants skill. Ask one question at a time:
+6. **Before any tenant write,** snapshot with your own snapshot tooling. Ask one question at a time:
    "Write to `<tenant name>` (`<tenant-uuid>`)? (recommended: yes, if that is the integration tenant)", then
    "Is it production? (recommended: treat it as production until you say otherwise)". Read the live `meta.src` just
    before the PUT; playbook PUTs are whole-document last-writer-wins. Run a graph preflight (fan-in, dangling edges,
@@ -114,7 +114,7 @@ to the gate, keep priority exempt, and prove it with a record edit (a manual run
 | "Nothing is required on that screen." | Workflow validators are not exposed by `GET /transitions`. |
 
 ## Undo
-- Tenant changes: snapshot first (archiving-turbine-tenants) and restore the playbook from it. Re-PUT the snapshot's
+- Tenant changes: snapshot first (your own snapshot tooling) and restore the playbook from it. Re-PUT the snapshot's
   source with its schemas carried verbatim.
 - If a secret ever shows up in a run result or a field, rotate it. Fixing the flow does not clean run history.
 - Jira transitions may be one-way. The assignee is reversible (PUT back to null); the status move may not be.
@@ -122,7 +122,7 @@ to the gate, keep priority exempt, and prove it with a record edit (a manual run
 - Orchestration tasks: delete the task before the playbook. A task orphaned by its playbook can only be `PUT disabled:true`.
 
 ## Related skills
-- Before: building-turbine-playbooks (playbook and component API, deploy mechanics), archiving-turbine-tenants
+- Before: building-turbine-playbooks (playbook and component API, deploy mechanics), your own snapshot tooling
   (snapshot before writes), building-turbine-connectors (a Jira connector with an asset).
 - Around a substantial playbook PUT: validating-turbine-content, before and after the write.
 

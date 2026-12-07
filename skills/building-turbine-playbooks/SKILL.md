@@ -31,7 +31,7 @@ Collect these before the first write. Ask one question at a time, each with a re
 ## Process
 
 1. **Prove auth** with `GET {CORE}/app` (200). On 401 or 500, stop and ask whether the ids in `.env` match the token.
-2. **Snapshot, then confirm the target** (archiving-turbine-tenants). Ask: "Write to `<host>`, tenant `<name>` (`<uuid>`)? (recommended: yes, if it is the tenant you just snapshotted)", then the production question. Wait for an explicit yes.
+2. **Snapshot, then confirm the target** (your own snapshot tooling). Ask: "Write to `<host>`, tenant `<name>` (`<uuid>`)? (recommended: yes, if it is the tenant you just snapshotted)", then the production question. Wait for an explicit yes.
 3. **Decompose** into one flow per trigger segment and ask one question before writing `playbookSrc` ([flow-decomposition.md](references/flow-decomposition.md)).
 4. **Resolve the vendor, then search before you build** ([connector-resolution.md](references/connector-resolution.md)).
 5. **Lift every deployment parameter** to an ask, `$inputs`, a `Config` transform or an asset ([deployment-parameters.md](references/deployment-parameters.md)).
@@ -120,13 +120,13 @@ Done when every row has evidence, the GET-back matches what you sent, and a real
 
 ## Undo
 
-- Restore a flow-backed item's `playbookSrc` from the snapshot with `python3 -m turbine_archive restore` (dry run first). Because builds edit in place, an earlier `playbookSrc` can be PUT back to the same id.
+- Restore a flow-backed item's `playbookSrc` from the snapshot with your snapshot tool's restore command (dry run first). Because builds edit in place, an earlier `playbookSrc` can be PUT back to the same id.
 - Not undone by a playbook restore: apps, records, connectors, widgets, messages already sent and writes to external systems. Delete sample records explicitly.
 - Deleting a flow can cascade; see [flows-solutions.md](references/flows-solutions.md).
 
 ## Related skills
 
-- Before: archiving-turbine-tenants (snapshot), searching-turbine-docs (vendor and platform docs).
+- Before: your own snapshot tooling (snapshot), searching-turbine-docs (vendor and platform docs).
 - Alongside: creating-turbine-components, fixing-turbine-playbook-validation, writing-turbine-jsonata, mapping-turbine-schema, annotating-turbine-canvases, building-turbine-connectors, publishing-turbine-connectors, designing-turbine-dashboards.
 - After: validating-turbine-content (GET-back copy), triaging-turbine-runs (failed runs).
 

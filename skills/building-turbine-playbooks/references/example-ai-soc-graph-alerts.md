@@ -25,7 +25,7 @@ Contents:
 - Confirm both targets with the user, one question at a time: the Turbine tenant (and whether it
   is production) and the Microsoft tenant (and whether it is production). The PATCH and the
   comment write to the customer's Microsoft tenant.
-- Snapshot the Turbine tenant first (archiving-turbine-tenants skill), and validate the playbook
+- Snapshot the Turbine tenant first (your own snapshot tooling), and validate the playbook
   before and after the write (validating-turbine-content skill).
 
 ## The chain

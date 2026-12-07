@@ -1,6 +1,6 @@
 ---
 name: designing-turbine-dashboards
-description: 'Maps a dashboard ask to Turbine dashboard, report and chart primitives. Use for "build a dashboard". Not for widget code preview (use previewing-turbine-widgets).'
+description: 'Maps a dashboard ask to Turbine dashboard, report and chart primitives. Use for "build a dashboard". Not for widget code preview (use your own widget preview tooling).'
 metadata:
   version: "2.2.0"
   pack: external
@@ -19,7 +19,7 @@ You produce a one-paragraph plan, then the report, the dashboard and any widget 
 - The user names data and says "show it", describing the outcome rather than the object.
 - You must decide between a native `chartType` and a widget.
 
-Not for previewing or debugging an existing widget file (use previewing-turbine-widgets).
+Not for previewing or debugging an existing widget file (use your own widget preview tooling).
 Not for the report and dashboard API in depth (use building-turbine-playbooks).
 
 ## Inputs
@@ -99,12 +99,12 @@ Native costs nothing to maintain and follows the dashboard's filters and exports
    Ask one question with a recommended answer, for example
    "OK to build this on the `Alerts` app? (recommended: yes)".
 8. Before any write, confirm the tenant and whether it is production, one question at a time.
-   Snapshot with archiving-turbine-tenants.
+   Snapshot with your own snapshot tooling.
 9. Create the report, then the dashboard, with the shapes in building-turbine-playbooks
    (its dashboards and reports reference). Copy a full `chartOptions` from an existing report.
 10. Verify by effect: `POST {CORE}/search/stats` with the report body returns the rows the card shows
     (`{CORE}` is `{origin}/api/account/{acc}/tenant/{ten}`). Then open the card in the UI.
-11. Preview any widget with previewing-turbine-widgets.
+11. Preview any widget with your own widget preview tooling.
 12. Stop and report the rung reached: planned, built, deployed, verified.
 
 If the app is empty and the card would show nothing, you may offer sample records.
@@ -165,7 +165,7 @@ Ask: "How many alerts do we get per day, and how many are still open?"
 
 ## Undo
 
-- Before writing, confirm the tenant and production status, and snapshot with archiving-turbine-tenants.
+- Before writing, confirm the tenant and production status, and snapshot with your own snapshot tooling.
 - To revert, remove the new card and report, or restore the dashboard from the snapshot.
 - A builder that re-runs must keep cards someone else added. If a re-run wiped them, only the
   snapshot brings them back.
@@ -174,7 +174,7 @@ Ask: "How many alerts do we get per day, and how many are still open?"
 ## Related skills
 
 - Before: building-turbine-playbooks (application and field ids, report and dashboard API).
-- After: previewing-turbine-widgets (preview and render-check a widget).
+- After: your own widget preview tooling (preview and render-check a widget).
 - If a playbook feeds the dashboard: validating-turbine-content before and after the write.
 
 ## Learnings

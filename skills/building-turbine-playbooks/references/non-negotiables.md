@@ -48,7 +48,7 @@ The full wording of the building-turbine-playbooks rules. SKILL.md carries one l
 13. **Validate before and after every create or substantial edit, then prove it by a run.**
     Run validating-turbine-content on the payload before the write and on the GET-back copy after it. A clean validate is not proof the flow works; rule 3 is.
 14. **Snapshot first, then confirm the tenant and whether it is production, before any write.**
-    Snapshot with the archiving-turbine-tenants skill, then ask the user to confirm the host, account and tenant id, and whether it is production. Wait for an explicit yes.
+    Snapshot with your own snapshot tooling, then ask the user to confirm the host, account and tenant id, and whether it is production. Wait for an explicit yes.
     A yes for one tenant does not carry over to another.
 
 ## Optional conventions

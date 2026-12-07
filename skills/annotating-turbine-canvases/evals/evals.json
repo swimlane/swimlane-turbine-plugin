@@ -2,7 +2,7 @@
   "skill_name": "annotating-turbine-canvases",
   "notes": "Trigger and behavior cases. Run in Claude Code, Codex and Cursor.",
   "evals": [
-    {"id": "t01", "prompt": "Add three runbook sticky notes to this component's canvas: https://<tenant-host>/account/<account-uuid>/tenant/<tenant-uuid>/canvas/component-editor/<id>", "should_trigger": true, "expected_checks": ["asks to confirm tenant and whether it is production", "snapshots with archiving-turbine-tenants before writing", "GETs the whole Core document and PUTs it back whole", "uses nodeType action with distinct offsets"]},
+    {"id": "t01", "prompt": "Add three runbook sticky notes to this component's canvas: https://<tenant-host>/account/<account-uuid>/tenant/<tenant-uuid>/canvas/component-editor/<id>", "should_trigger": true, "expected_checks": ["asks to confirm tenant and whether it is production", "snapshots with your own snapshot tooling before writing", "GETs the whole Core document and PUTs it back whole", "uses nodeType action with distinct offsets"]},
     {"id": "t02", "prompt": "I did PUT /v2/playbook with an annotations array and nothing showed up on the canvas. Why?", "should_trigger": true, "expected_checks": ["explains annotations live on the Core solution-builder document, not playbookSrc", "names the whole-document Core PUT"]},
     {"id": "t03", "prompt": "After someone saved the canvas in the UI all eight of my notes are in one pile. What happened?", "should_trigger": true, "expected_checks": ["names the nodeType playbook coercion trap", "recommends action anchors with distinct (elementId, offsetX, offsetY)"]},
     {"id": "t04", "prompt": "The bottom of my annotation card text is cut off even though I set height to match the content.", "should_trigger": true, "expected_checks": ["reserves 30 px for card chrome as stated in geometry.md", "content over 270 px must shrink, not the card"]},
@@ -11,8 +11,8 @@
     {"id": "t07", "prompt": "Why does inline SVG survive in a record rich-text field but not in a canvas note?", "should_trigger": true, "expected_checks": ["names extended_valid_elements on the record editor", "notes the annotation editor sets none", "notes SVG animation survives neither editor"]},
     {"id": "t08", "prompt": "Our security team asks whether annotation HTML is safe. What do I tell them?", "should_trigger": true, "expected_checks": ["treats content as untrusted HTML", "does not call it safe", "gives no exploit detail and points to SECURITY.md or support"]},
     {"id": "n01", "prompt": "Copy this whole solution and its records to the prod tenant; the .ssp import keeps failing.", "should_trigger": false, "expected_checks": ["routes to cloning-turbine-tenants"]},
-    {"id": "n02", "prompt": "Restore yesterday's playbookSrc for this flow from the snapshot.", "should_trigger": false, "expected_checks": ["routes to archiving-turbine-tenants"]},
+    {"id": "n02", "prompt": "Restore yesterday's playbookSrc for this flow from the snapshot.", "should_trigger": false, "expected_checks": ["routes to your own snapshot tooling"]},
     {"id": "n03", "prompt": "Write a JSONata expression that turns the alert list into one HTML string for a record field.", "should_trigger": false, "expected_checks": ["routes to writing-turbine-jsonata"]},
-    {"id": "n04", "prompt": "Preview my Lit widget .js with the CASE fixture and run the render check.", "should_trigger": false, "expected_checks": ["routes to previewing-turbine-widgets"]}
+    {"id": "n04", "prompt": "Preview my Lit widget .js with the CASE fixture and run the render check.", "should_trigger": false, "expected_checks": ["routes to your own widget preview tooling"]}
   ]
 }

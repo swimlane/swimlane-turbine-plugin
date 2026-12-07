@@ -147,7 +147,7 @@ documents they cascade. A deleted component's id returns 400 on GET. See also
 
 ## Roll back
 
-For snapshot and restore, use the archiving-turbine-tenants skill. The platform has two different
+For snapshot and restore, use your own snapshot tooling. The platform has two different
 rollback models:
 
 - **Applications have server-side revision history.**

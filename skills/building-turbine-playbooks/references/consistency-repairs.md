@@ -21,7 +21,7 @@ failure is the symptom; these defects are the cause. Pair this file with
 [content-exchange-issues.md](content-exchange-issues.md) and
 [native-export-import.md](native-export-import.md).
 
-Every repair here is a live tenant write. Snapshot first (archiving-turbine-tenants), confirm the tenant
+Every repair here is a live tenant write. Snapshot first (your own snapshot tooling), confirm the tenant
 and whether it is production, scan by default, and write only after an explicit confirmation.
 Keep a backup of every document you change.
 

@@ -182,7 +182,7 @@ one string (`"{ $:ref: …base } { $:ref: …path }"`).
 ## Move flows between solutions
 
 Flow membership changes can delete content, so test the order on a disposable flow first and
-snapshot before you start (archiving-turbine-tenants).
+snapshot before you start (your own snapshot tooling).
 
 - Safe order: `PUT` each flow with the new `meta.solutionId`, add it to the target solution's
   `playbookIds`, and only then remove it from the source.

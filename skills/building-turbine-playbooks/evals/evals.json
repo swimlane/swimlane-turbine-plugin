@@ -12,6 +12,6 @@
     {"id": "n01", "prompt": "Build a heroAI agent component with a dictionary tool for threat scoring.", "should_trigger": false, "expected_checks": ["routes to building-turbine-ai-agents"]},
     {"id": "n02", "prompt": "Here is last month's PlaybookRuns JSON. Which failures are severe?", "should_trigger": false, "expected_checks": ["routes to triaging-turbine-runs"]},
     {"id": "n03", "prompt": "Explain what $arrayPluckBy does in Turbine JSONata.", "should_trigger": false, "expected_checks": ["routes to writing-turbine-jsonata"]},
-    {"id": "n04", "prompt": "Take a snapshot of my tenant before the upgrade.", "should_trigger": false, "expected_checks": ["routes to archiving-turbine-tenants"]}
+    {"id": "n04", "prompt": "Take a snapshot of my tenant before the upgrade.", "should_trigger": false, "expected_checks": ["routes to your own snapshot tooling"]}
   ]
 }
