@@ -14,5 +14,3 @@ When Claude uses this plugin, it sends requests to the Swimlane Turbine public A
 ## Where your data is handled
 
 This document is the privacy policy for this plugin.
-
-DRAFT: pending review by Swimlane legal.
