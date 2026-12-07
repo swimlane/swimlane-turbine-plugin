@@ -1,4 +1,4 @@
-# swimlane-turbine
+# swimlane
 
 Connects Claude to Swimlane Turbine through its public API MCP server, and bundles the Swimlane Agent Skills that help Claude use it.
 
