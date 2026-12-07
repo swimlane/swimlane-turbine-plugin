@@ -2,10 +2,7 @@
   "mcpServers": {
     "Swimlane Turbine MCP": {
       "type": "http",
-      "url": "https://your-region.swimlane.app/mcp/public/v1",
-      "headers": {
-        "Private-Token": "your-turbine-pat"
-      }
+      "url": "https://your-region.swimlane.app/mcp/public/v1"
     }
   }
 }
