@@ -1,8 +1,7 @@
 {
   "name": "swimlane-turbine",
   "displayName": "Swimlane Turbine",
-  "version": "0.1.20261207152730",
-  "icon": "./.claude-plugin/icon.png",
+  "version": "0.1.20261207153459",
   "description": "After installing the plugin, configure the connector:\n1. Select Sign-in method as \"No sign-in\".\n2. In the URL, replace \"your-region\" with your region code, such as \"us1\".\n3. Click \"Add extra header\" and add the \"Private-Token\" header with its value.\n4. Follow the on-screen instructions to connect to the server.",
   "author": { "name": "Swimlane" },
   "homepage": "https://github.com/swimlane/swimlane-turbine-plugin",
