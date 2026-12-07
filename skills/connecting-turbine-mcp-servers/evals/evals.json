@@ -1,0 +1,18 @@
+{
+  "skill_name": "connecting-turbine-mcp-servers",
+  "notes": "Trigger and behavior cases. Run in Claude Code, Codex and Cursor.",
+  "evals": [
+    {"id": "t01", "prompt": "I want Cursor to be able to run my IP enrichment component in our Turbine tenant. How do I connect it?", "should_trigger": true, "expected_checks": ["picks a Turbine MCP server, not an External MCP server", "has the user create the server in HERO AI > Turbine MCP Servers rather than scripting it", "puts the token in the auth header, not the URL", "tests by listing tools and calling one"]},
+    {"id": "t02", "prompt": "Add the vendor's MCP server at https://mcp.example.com so Hero AI Companion can use its tools.", "should_trigger": true, "expected_checks": ["registers it under External MCP Servers", "says registering does not allow the tools; allows them on Companion External Tools", "mentions Requires User Confirmation is on by default"]},
+    {"id": "t03", "prompt": "Claude Code connects to my Turbine MCP server but I get 401. I put my token in the Authorization Bearer header.", "should_trigger": true, "expected_checks": ["says to send the token as auth header", "says Bearer is rejected"]},
+    {"id": "t04", "prompt": "I allowed a remote MCP tool in Companion but my playbook's Hero AI action never calls it.", "should_trigger": true, "expected_checks": ["says Companion and the native action have separate tool lists", "adds the tool on the action's Tools tab", "checks the run output to confirm the call"]},
+    {"id": "t05", "prompt": "My External MCP server shows Error after I added it with http://localhost:8080/mcp.", "should_trigger": true, "expected_checks": ["says the URL must be HTTPS and not a loopback host", "says the remote must be reachable from the tenant", "uses Refresh Tools after the fix"]},
+    {"id": "t06", "prompt": "My component that runs a full investigation takes 10 minutes. Can I publish it as an MCP tool for Claude?", "should_trigger": true, "expected_checks": ["warns that long runs are cancelled after about five minutes", "suggests a submit tool and a status tool the client polls"]},
+    {"id": "t07", "prompt": "Set up GitHub Copilot in VS Code to use our Turbine MCP server.", "should_trigger": true, "expected_checks": ["puts the entry under servers, not mcpServers, in .vscode/mcp.json", "keeps type http and the auth header"]},
+    {"id": "t08", "prompt": "I added three components to my Turbine MCP server but Cursor still only shows the old two tools.", "should_trigger": true, "expected_checks": ["says the client must reconnect to see tool changes"]},
+    {"id": "n01", "prompt": "My heroAI agent says 'the observable value is undefined' and makes zero tool calls.", "should_trigger": false, "expected_checks": ["routes to building-turbine-ai-agents"]},
+    {"id": "n02", "prompt": "Build a component that searches cases by severity and returns the matches.", "should_trigger": false, "expected_checks": ["routes to building-turbine-playbooks or creating-turbine-components"]},
+    {"id": "n03", "prompt": "Write a connector for the vendor's REST API with an API key asset.", "should_trigger": false, "expected_checks": ["routes to building-turbine-connectors"]},
+    {"id": "n04", "prompt": "Why did my playbook run fail last night with a 500 from the HTTP action?", "should_trigger": false, "expected_checks": ["routes to triaging-turbine-runs"]}
+  ]
+}
