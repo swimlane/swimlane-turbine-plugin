@@ -32,7 +32,7 @@ const { BASE_URL, SWIMLANE_ACCOUNT_ID: ACC, SWIMLANE_TENANT_ID: TEN, SWIMLANE_AC
 const CORE = `${BASE_URL}/api/account/${ACC}/tenant/${TEN}`;
 const ORCH = `${BASE_URL}/orchestration/api/account/${ACC}/tenant/${TEN}`;
 const HEADERS = {
-  'Private-Token': TOKEN,
+  '<auth-header>': TOKEN,
   Accept: 'application/json',
   'Content-Type': 'application/json',
   'User-Agent': 'Swimlane Agent Skills via <AI harness>',

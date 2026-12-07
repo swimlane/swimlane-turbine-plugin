@@ -64,7 +64,7 @@ The mint, merge and PUT steps port into a native `http`, `transformation` and `l
 build URLs, read the source and destination app schemas, enumerate ids, prepare a field map, then loop
 (read source, mint, merge, put) and publish a summary.
 
-- Bind every `http` action to a `turbine.http_apikey` asset that injects `Private-Token`. Do not pass a
+- Bind every `http` action to a `turbine.http_apikey` asset that injects the auth header. Do not pass a
   PAT as a run input: it lands in the run payload. The export then lists the Turbine connector, which is
   expected.
 - Build the field map by name: for each portable source field, `{src: id, dst: $lookup($dstByName,

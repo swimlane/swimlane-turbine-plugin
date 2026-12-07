@@ -90,7 +90,7 @@ differ, or every candidate passes.
   web app's HTML with 200: check the body is not HTML.
 
 To call the API back from a playbook: a transform builds the URL, an `http` action bound to a
-`turbine.http_apikey` asset (injecting `Private-Token`) calls it, and a transform resolves the result.
+`turbine.http_apikey` asset (injecting the auth header) calls it, and a transform resolves the result.
 Bake the absolute tenant URL at deploy time, and put the query string in `endpoint` with
 `$encodeUrlComponent` (`queryParameters[]` is dropped). Make it fail closed: no `on-failure` or
 `on-complete` edges, and `$assert` on zero or ambiguous matches, so a blank never reaches a record write.

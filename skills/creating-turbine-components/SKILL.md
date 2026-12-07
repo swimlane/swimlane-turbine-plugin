@@ -38,7 +38,7 @@ Not for: heroAI agent components (use building-turbine-ai-agents); flows, soluti
 
 1. **Validate the JSONata first.** Test each expression on its own and assert the expected value. A component that saves
    with `validation.valid: true` can still compute the wrong answer. Follow the writing-turbine-jsonata skill.
-2. **Prove auth.** Send the PAT as `Private-Token`. One cheap read must return 200 before any write (auth and environment checks in building-turbine-playbooks).
+2. **Prove auth.** Send the PAT as the auth header. One cheap read must return 200 before any write (auth and environment checks in building-turbine-playbooks).
 3. **Snapshot and confirm.** Snapshot the tenant with your own snapshot tooling, then ask, one at a time:
    "Write to `<host>`, account `<id>`, tenant `<name>` (`<uuid>`)? (recommended: yes, if it is the tenant you just
    snapshotted)", then the production question from Inputs. Stop until you get an explicit yes to the first.
@@ -99,7 +99,7 @@ Component Thing`, then PUT a playbook named `component_{componentId}_playbook` w
 
 ## Gotchas
 
-- `Authorization: Bearer <pat>` returns a fast 401. Use `Private-Token`. Set `SWIMLANE_AUTH_SCHEME=bearer` only for a tenant that issues a real Bearer JWT.
+- `Authorization: Bearer <pat>` returns a fast 401. Use the auth header. Set `SWIMLANE_AUTH_SCHEME=bearer` only for a tenant that issues a real Bearer JWT.
 - `v2/playbook` is PUT-only. `GET …/v2/playbook/{id}` 404s. Read schemas with `GET …/v1/schema/playbook/{playbookId}`
   and the playbook with `GET …/v1/playbook/{playbookId}`.
 - A fresh shell has `{"schemas": []}`. That is why you mint new `sharingUid`s.

@@ -34,7 +34,7 @@ decoding a validation error on a playbook PUT (use fixing-turbine-playbook-valid
   (recommended: yes, run ids are enough if I can read the tenant API)"
 - Tenant and playbook or component names or ids in scope.
 - A personal access token in `.env` (`BASE_URL`, `SWIMLANE_ACCESS_TOKEN`, `SWIMLANE_ACCOUNT_ID`, `SWIMLANE_TENANT_ID`;
-  header `Private-Token`) if you will GET run and job documents.
+  auth header) if you will GET run and job documents.
 - A severity rubric. Swimlane Agent Skills does not ship one; see Requirements.
 
 ## Process

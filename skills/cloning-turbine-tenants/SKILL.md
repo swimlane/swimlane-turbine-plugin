@@ -41,7 +41,7 @@ before import (use validating-turbine-content), writing new `playbookSrc` (use b
 - Source and target tenants: name and UUID of each, plus origin and account. Ask for each one in turn.
 - Whether the target is production or shared. Default: assume it is, until the user says otherwise.
 - Scope: solution, app, component or flow ids; or report and dashboard names for a reporting closure; whether records are in scope.
-- A `Private-Token` PAT that reaches both tenants, read from gitignored `.env`.
+- A PAT that reaches both tenants, read from gitignored `.env`.
 - Which connectors and assets the target needs (from the plan).
 
 ## Decide first: native import or recreate?
@@ -146,7 +146,7 @@ Recreate and record copy write to a live tenant and have no built-in rollback.
 
 ## Requirements
 
-- A `Private-Token` PAT that can read the source and write the target, and Python 3 for the snapshot (your own snapshot tooling).
+- A PAT that can read the source and write the target, and Python 3 for the snapshot (your own snapshot tooling).
 
 ## Learnings
 

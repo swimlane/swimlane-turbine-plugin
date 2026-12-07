@@ -24,7 +24,7 @@ Not for: heroAI agent components (use building-turbine-ai-agents); triaging fail
 
 Collect these before the first write. Ask one question at a time, each with a recommended answer.
 
-- Tenant base URL, account and tenant ids, and a personal access token: all from `.env`, sent as `Private-Token`. See [auth-and-environment-checks.md](references/auth-and-environment-checks.md).
+- Tenant base URL, account and tenant ids, and a personal access token: all from `.env`, sent as the auth header. See [auth-and-environment-checks.md](references/auth-and-environment-checks.md).
 - Whether the tenant is production. Ask every time; treat it as production until the user says otherwise.
 - The requested steps with owner and expected wait, the vendor for each vendor-agnostic step, and every deployment parameter (people, mailboxes, hosts, schedules, thresholds).
 
@@ -54,7 +54,7 @@ Full text: [non-negotiables.md](references/non-negotiables.md).
 3. Verify by effect and job result, not `validation.valid`.
 4. Test both sides of every conditional and force every `on-failure`; prefer hard-fail.
 5. Document every Component Input and Output; wire outputs through `publish:`.
-6. `Private-Token` from `.env`; one read before the first write.
+6. the auth header from `.env`; one read before the first write.
 7. Parallelize independent resources; serialize edits to the same id.
 8. Native actions and JSONata first; Python only in the two allowed cases.
 9. Design to the action meter: it counts executions, not nodes.
@@ -111,7 +111,7 @@ Done when every row has evidence, the GET-back matches what you sent, and a real
 
 - `validation.valid: true` only means it saved. A transform whose keys all resolve to `undefined` returns `{}` and the run still reports `success`.
 - `$inputs` keeps only the keys the input schema declares ([inputs-schemas.md](references/inputs-schemas.md)).
-- `Private-Token`, not `Authorization: Bearer`. `v2/playbook` is PUT-only; GET on it returns 404.
+- the auth header, not `Authorization: Bearer`. `v2/playbook` is PUT-only; GET on it returns 404.
 - Python and Transformation actions do not run on remote agents.
 - On an unauthenticated sensor, parse a string payload with `$stringJsonParse`, never `$eval`, which would run posted text as JSONata.
 - Native import is all-or-nothing: one pre-existing uid rolls back the whole bundle.

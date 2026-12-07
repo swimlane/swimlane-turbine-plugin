@@ -29,7 +29,7 @@ Replace `<AI harness>` with the tool running this session, for example `Claude C
 1. Check the request. If you are not sending it yourself, or the URL is not the tenant's Swimlane API, stop: leave the
    User-Agent alone.
 2. Work out the harness name.
-3. Set the header next to the auth header (`Private-Token` stays as it is).
+3. Set the header next to the auth header (the auth header stays as it is).
 
    | Client | How |
    | --- | --- |
@@ -50,7 +50,7 @@ Replace `<AI harness>` with the tool running this session, for example `Claude C
 - For curl, `-v` prints the request line `> User-Agent: Swimlane Agent Skills via Cursor`.
 
 ## Example
-- In Claude Code, listing applications: `curl -s -A "Swimlane Agent Skills via Claude Code" -H "Private-Token: $SWIMLANE_ACCESS_TOKEN" "$BASE_URL/api/account/$SWIMLANE_ACCOUNT_ID/tenant/$SWIMLANE_TENANT_ID/app"`.
+- In Claude Code, listing applications: `curl -s -A "Swimlane Agent Skills via Claude Code" -H "<auth-header>: $SWIMLANE_ACCESS_TOKEN" "$BASE_URL/api/account/$SWIMLANE_ACCOUNT_ID/tenant/$SWIMLANE_TENANT_ID/app"`.
 - A script that reads Microsoft Graph and writes records to the tenant sets the header on the tenant session only; the
   Graph calls keep the default.
 

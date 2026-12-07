@@ -32,7 +32,7 @@ Not for: snapshots and restores (use your own snapshot tooling), copying content
 
 - The whole canvas URL (preferred), or origin, account id, tenant id and the component or solution
   id. The URL carries host, account and tenant, so a bare id invites a wrong-tenant write.
-- A PAT from `.env`, sent as `Private-Token`. Never in code or chat. The `{CORE}` and `{ORCH}` base
+- A PAT from `.env`, sent as the auth header. Never in code or chat. The `{CORE}` and `{ORCH}` base
   paths are defined in [references/storage-and-envelope.md](references/storage-and-envelope.md).
 - The card text, and which action each card anchors to. Default: the entrypoint action.
 - Whether the tenant is production. Ask; do not assume.

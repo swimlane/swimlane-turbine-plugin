@@ -79,7 +79,6 @@ structured knowledge it pulls on demand.
 Keep one domain per dictionary, bind tools by id, and give your components a stable name prefix
 so they do not collide with stock components (`25007`). The OTA corpus in `templates/` is the
 worked example; see [ota-agent-setup.md](ota-agent-setup.md).
-`templates/ota_score.jsonata` is a separate deterministic scorer, not the dictionary consumer.
 
 ## Create and load flows
 
@@ -125,7 +124,7 @@ Load: `GET …/components/{id}` returns the flags, `referencedComponents` and `p
 | Draft action test | `POST …/v1/playbook/{id}/runDraftAction` |
 | Full playbook test | `POST …/v1/playbook/{id}/run` |
 
-Authenticate with a PAT in the `Private-Token` header. Use the full `run` for parity checks;
+Authenticate with a PAT in the auth header. Use the full `run` for parity checks;
 `runDraftAction` tests one action fragment.
 
 ## `$inputs` and the input schema

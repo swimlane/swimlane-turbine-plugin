@@ -20,10 +20,10 @@ reference). Shell POST uses **`aiAgent: true`**; the playbook must include a **`
 
 - **`Accept`:** `text/json` for Core `solution-builder` routes; `application/json` for orchestration routes.
 - **`Content-Type`:** `application/*+json` for Core component writes; `application/json` for the orchestration playbook `PUT`.
-- **Auth:** Swimlane PAT goes in the **`Private-Token: <pat>`** header. **`Authorization: Bearer <pat>` → 401.** Only
+- **Auth:** Swimlane PAT goes in the **`<auth-header>: <pat>`** header. **`Authorization: Bearer <pat>` → 401.** Only
   use Bearer if the tenant issues a real JWT. Never commit tokens.
 
-The browser uses cookie auth for the same calls; a programmatic replay uses `Private-Token`.
+The browser uses cookie auth for the same calls; a programmatic replay uses the auth header.
 
 ## 1) `POST …/solution-builder/components` (shell)
 

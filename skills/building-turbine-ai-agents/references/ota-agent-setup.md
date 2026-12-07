@@ -18,7 +18,6 @@ Contents:
 |---|---|
 | `templates/ota_prompt.md` | Thin `heroAI` prompt: data blocks, bundle choice, tool order, output contract |
 | `templates/ota_scoring_dictionary.json` | Corpus for the dictionary tool; authoritative for heuristics and caps |
-| `templates/ota_score.jsonata` | Deterministic scorer for a no-model path; implements a subset of the heuristics |
 | `fixtures/synthetic_observables.json` | Synthetic observables and a run body for test runs |
 
 All three files use the same bands: 0-49 Benign, 50-74 Suspicious, 75-100 Malicious.
@@ -83,14 +82,6 @@ Keep that guard in `inputs.prompt` with the rest of the instructions, never in `
 
 Keep `inputs.prompt` a single string. Build the playbook as a dict and serialize it to JSON so
 the multiline prompt and its `{ $:ref: … }` tokens are not mangled by hand-written YAML.
-
-## Deterministic scorer
-
-`ota_score.jsonata` reads `inputs.observable`, `inputs.references` and
-`actions.Search_TI.result`. It scores a TI match at 55, a URL with no other evidence at 50 (it
-cannot evaluate URL heuristics, so it takes the higher band), and a domain at 35. It never calls
-a model. Use it as a fallback path or to sanity-check agent verdicts; it is not the dictionary
-consumer.
 
 ## Smoke test
 

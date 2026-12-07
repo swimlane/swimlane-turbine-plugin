@@ -31,7 +31,7 @@ The wrong base or version returns a 404 that reads like "the object does not exi
 
 ## Auth
 
-Send a personal access token as `Private-Token: <PAT>` and nothing else. Do not also send
+Send a personal access token as `<auth-header>: <PAT>` and nothing else. Do not also send
 `Authorization: Bearer` with the same string; Bearer is for a session token, which is a
 different credential. A 401 usually means the header never made it into the request.
 See [auth-and-environment-checks.md](auth-and-environment-checks.md).

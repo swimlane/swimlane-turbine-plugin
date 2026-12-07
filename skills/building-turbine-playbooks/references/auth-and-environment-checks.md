@@ -12,10 +12,10 @@ For a connector action that fails on an OAuth2 token, see
 
 ## Auth header
 
-A Swimlane personal access token (PAT) authenticates with the `Private-Token` header.
+A Swimlane personal access token (PAT) authenticates with the auth header.
 `Authorization: Bearer <pat>` returns a fast 401, even though the API advertises a bearer scheme:
 the PAT is not a JWT.
-The `creating-turbine-components` create script defaults to `Private-Token`; set
+The `creating-turbine-components` create script defaults to the auth header; set
 `SWIMLANE_AUTH_SCHEME=bearer` only for a tenant that issues a real bearer JWT.
 
 ## Map `.env` names to script names

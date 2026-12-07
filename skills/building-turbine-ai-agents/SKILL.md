@@ -30,7 +30,7 @@ triaging-turbine-runs).
 
 | Input | Default or source |
 |---|---|
-| Tenant host, account UUID, tenant UUID, PAT | `.env`; PAT sent as `Private-Token` |
+| Tenant host, account UUID, tenant UUID, PAT | `.env`; PAT sent as the auth header |
 | Is the tenant production? | Ask: "Is `<tenant>` production? (recommended: treat it as production until you say otherwise)" |
 | `modelId` for `heroAI` | Copy from a live `heroAI` action on the tenant; omit it if those actions have none |
 | The agent's job and output contract | From the user. Keep it narrow. |
@@ -99,7 +99,6 @@ OTA material (adapt the schema and tenant ids; not a turnkey deploy):
 |---|---|
 | [ota_prompt.md](templates/ota_prompt.md) | Thin bundle-agnostic prompt with tagged data blocks |
 | [ota_scoring_dictionary.json](templates/ota_scoring_dictionary.json) | Corpus for the dictionary tool (one key, one rule) |
-| [ota_score.jsonata](templates/ota_score.jsonata) | Deterministic scorer; same bands and shape, fewer heuristics |
 | [synthetic_observables.json](fixtures/synthetic_observables.json) | Synthetic observables (documentation IP ranges) and a run body |
 
 ## Output

@@ -20,7 +20,7 @@ The full wording of the building-turbine-playbooks rules. SKILL.md carries one l
 5. **Document every Component Input and Output, and wire outputs through `publish:`.**
    Give each property a `title`, `description` and `type`. Placeholder names and empty descriptions do not ship.
    See [inputs-schemas.md](inputs-schemas.md).
-6. **Authenticate with `Private-Token` from `.env`, and prove it with one read before the first write.**
+6. **Authenticate with the auth header from `.env`, and prove it with one read before the first write.**
    `GET {CORE}/app` must return 200. On 401 or 500, stop and ask; do not guess the token.
    A 500 with an empty body on a tenant id can mean "no such tenant", so do not retry it as transient.
    See [auth-and-environment-checks.md](auth-and-environment-checks.md).
