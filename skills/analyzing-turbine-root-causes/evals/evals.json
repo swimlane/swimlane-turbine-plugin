@@ -2,7 +2,7 @@
   "skill_name": "analyzing-turbine-root-causes",
   "notes": "Trigger and behavior cases. Run in Claude Code, Codex and Cursor.",
   "evals": [
-    {"id": "t01", "prompt": "Do a 5 whys on why the ingestion playbook keeps timing out every Monday.", "should_trigger": true, "expected_checks": ["says the full method workflows are not shipped and continues with the picker and core rules", "runs triaging-turbine-runs first for a Swimlane failure", "stops at an actionable, system-level root cause"]},
+    {"id": "t01", "prompt": "Do a 5 whys on why the ingestion playbook keeps timing out every Monday.", "should_trigger": true, "expected_checks": ["picks Five Whys", "runs triaging-turbine-runs first for a Swimlane failure", "stops at an actionable, system-level root cause"]},
     {"id": "t02", "prompt": "Write a blameless postmortem for last night's outage. Here's the timeline.", "should_trigger": true, "expected_checks": ["picks Blameless Postmortem", "never names a person as the root cause", "ties each action to a root cause"]},
     {"id": "t03", "prompt": "I have five suspected areas for this failure. Help me map them in a fishbone.", "should_trigger": true, "expected_checks": ["picks Fishbone and maps categories (6 M's or 4 P's)"]},
     {"id": "t04", "prompt": "This bug only shows up on one tenant and not the other. Why here and not there?", "should_trigger": true, "expected_checks": ["picks Kepner-Tregoe IS / IS-NOT"]},
